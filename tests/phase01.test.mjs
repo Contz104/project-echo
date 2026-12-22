@@ -27,7 +27,8 @@ await test('index.html loads valid local relative assets', () => {
   const relRefs = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map((m) => m[1]);
   assert.ok(relRefs.length >= 10, 'Expected at least 10 relative local links in index.html');
   for (const ref of relRefs) {
-    assert.ok(fs.existsSync(path.join(ROOT, ref)), `Missing asset: ${ref}`);
+    const cleanRef = ref.split('?')[0];
+    assert.ok(fs.existsSync(path.join(ROOT, cleanRef)), `Missing asset: ${cleanRef}`);
   }
 });
 

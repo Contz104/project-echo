@@ -156,6 +156,10 @@ body {
     border-top: 0;
   }
 
+  #echo-mobile-nav {
+    display: none;
+  }
+
   .nav-links-list {
     flex-direction: row;
     align-items: center;
