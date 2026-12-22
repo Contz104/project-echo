@@ -7,6 +7,7 @@
 
 import { mountAnimusLayout } from './animus-layout.js';
 import { renderOrganizationEmptyState } from './organization-empty-state.js';
+import { mountOrganizationMembersPanel } from './organization-members-panel.js';
 import { organizationService } from '../../services/organization-service.js';
 import { divisionAuthBridge } from '../../services/division-auth-bridge.js';
 import { getInitialsFromName } from '../../models/identity.model.js';
@@ -31,35 +32,35 @@ function formatDate(val) {
   });
 }
 
-export function renderOrganizationDetailsView(outlet, { params, router } = {}) {
+export function renderOrganizationDetailsView(outlet, { params, query, router } = {}) {
   const organizationId = params?.organizationId || '';
-  let activeTab = 'overview';
+  const initialTab = query?.get('tab');
+  let activeTab = ['overview', 'members', 'activity', 'settings'].includes(initialTab) ? initialTab : 'overview';
   let org = null;
   let animusUser = null;
   let isDeleting = false;
   let disposed = false;
   let layoutCleanup = null;
+  let membersPanelCleanup = null;
 
   const renderLoaded = () => {
     if (disposed || !org) return;
+    membersPanelCleanup?.();
+    membersPanelCleanup = null;
     layoutCleanup?.();
 
     const isOwner = Boolean(animusUser && org.ownerUid === animusUser.uid);
     const initials = getInitialsFromName(org.name);
     const tabs = [
       { id: 'overview', label: 'Overview' },
-      { id: 'members', label: 'Members (Phase 07)' },
-      { id: 'activity', label: 'Activity (Phase 07)' },
+      { id: 'members', label: 'Members & Invitations' },
+      { id: 'activity', label: 'Activity (Phase 08)' },
       { id: 'settings', label: 'Settings' }
     ];
 
     let tabBody = '';
     if (activeTab === 'members') {
-      tabBody = renderOrganizationEmptyState({
-        title: 'Organization Members — Scheduled for Phase 07',
-        description:
-          'Member directory, invitation codes, and Owner/Administrator/Moderator/Member RBAC will be connected in Phase 07.'
-      });
+      tabBody = '<div id="org-members-panel-host"></div>';
     } else if (activeTab === 'activity') {
       tabBody = renderOrganizationEmptyState({
         title: 'Organization Activity — Scheduled for Phase 07',
@@ -186,6 +187,17 @@ export function renderOrganizationDetailsView(outlet, { params, router } = {}) {
       subtitle: org.name,
       contentHtml
     });
+
+    if (activeTab === 'members') {
+      const host = outlet.querySelector?.('#org-members-panel-host');
+      if (host) {
+        membersPanelCleanup = mountOrganizationMembersPanel(host, {
+          organization: org,
+          animusUser,
+          onRefreshOrg: () => {}
+        });
+      }
+    }
   };
 
   const load = async () => {
@@ -291,6 +303,7 @@ export function renderOrganizationDetailsView(outlet, { params, router } = {}) {
   return () => {
     disposed = true;
     outlet.removeEventListener?.('click', onClick);
+    membersPanelCleanup?.();
     layoutCleanup?.();
   };
 }

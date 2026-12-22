@@ -130,13 +130,42 @@ export async function createOrganization(input) {
 
   assertPayloadUnderCap(baseRecord);
 
-  await firestoreMod.setDoc(newDocRef, {
+  const displayName = String(
+    centralAuth?.profile?.displayName || centralAuth?.firebaseUser?.displayName || ownerUsername
+  ).trim().slice(0, 50);
+  const avatarURL = String(centralAuth?.profile?.avatarURL || '').trim().slice(0, 300);
+
+  const ownerMemberRef = firestoreMod.doc(db, ORG_COLLECTION, newDocRef.id, 'members', animusUser.uid);
+  const userMemRef = firestoreMod.doc(db, 'user_memberships', animusUser.uid, 'orgs', newDocRef.id);
+
+  const batch = firestoreMod.writeBatch(db);
+  batch.set(newDocRef, {
     ...baseRecord,
     createdAt: firestoreMod.serverTimestamp(),
     updatedAt: firestoreMod.serverTimestamp()
   });
+  batch.set(ownerMemberRef, {
+    uid: animusUser.uid,
+    username: String(ownerUsername).toLowerCase().slice(0, 24),
+    displayName,
+    avatarURL: avatarURL.startsWith('https://') ? avatarURL : '',
+    role: 'OWNER',
+    membershipStatus: 'active',
+    joinedAt: firestoreMod.serverTimestamp(),
+    updatedAt: firestoreMod.serverTimestamp()
+  });
+  batch.set(userMemRef, {
+    organizationId: newDocRef.id,
+    organizationName: check.data.name,
+    category: check.data.category,
+    visibility: check.data.visibility,
+    role: 'OWNER',
+    joinedAt: firestoreMod.serverTimestamp()
+  });
 
-  recordWrite('animus', 1);
+  await batch.commit();
+
+  recordWrite('animus', 3);
   invalidateOrganizationCaches();
 
   const nowIso = new Date().toISOString();

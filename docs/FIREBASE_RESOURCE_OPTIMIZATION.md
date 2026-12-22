@@ -31,6 +31,7 @@ Because PROJECT ECHO isolates its backend into **6 separate Spark Plan projects*
 4. **Lazy Initialization & Lazy Loading:** `js/firebase/firebase-registry.js` initializes a division's Firebase app **only** when the user enters that division. Sub-tabs load data only when clicked.
 5. **Minimal Real-Time Listeners:** `onSnapshot` is reserved strictly for active Group Chat (Phase 08) and Team Chat (Phase 12) rooms, capped to the latest 20–30 messages, and detached immediately via the SPA Router's `unmount` cleanup hook when leaving the route.
 6. **Phase 06 ANIMUS Discovery & CRUD Budgets:** `organization-service.js` caps all queries to `12` docs/page (hard max `20`), caches owned/public lists and detail lookups for 2 minutes, debounces search input (280ms), and skips writes when `updateOrganization()` detects unchanged fields.
+7. **Phase 07 Member & Invitation Budgets:** `membership-service.js` and `invitation-service.js` paginate member rosters (`15`/page, max `25`), cap user directory search to `limit(10)` (280ms debounced), use user-scoped `user_invitations` / `user_memberships` indexes (0 composite scans, 0 polling), and batch atomic transitions via `writeBatch`.
 
 ### Limitations of Read Optimizations
 - In-memory caching resets on a full browser refresh (users reloading repeatedly still generate fresh reads).

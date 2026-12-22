@@ -2,20 +2,21 @@ rules_version = '2';
 
 // =============================================================================
 // PROJECT ECHO — DIVISION 01: ANIMUS (project-echo-animus)
-// Phase 06 Firestore Security Rules — Organization Creation & Management
+// Phase 07 Firestore Security Rules — Organizations, Members, Roles & Invitations
 //
 // IMPORTANT: Review and manually publish in Firebase Console ->
 // Project Echo Animus -> Build -> Firestore Database -> Rules -> Publish.
 // Do NOT auto-deploy without developer approval.
 //
 // Security Guarantees:
-// 1. PUBLIC organizations are readable for public discovery; PRIVATE organizations
-//    are strictly readable ONLY by their verified ownerUid.
-// 2. Only authenticated ANIMUS users may create organizations, and ownerUid MUST
-//    equal request.auth.uid (prevents impersonation).
-// 3. Only the verified ownerUid may update or delete an organization.
-// 4. Immutable fields (organizationId, ownerUid, ownerUsername, createdAt, status)
-//    cannot be modified by client updates; privilege/admin fields are prohibited.
+// 1. PUBLIC orgs are discoverable; PRIVATE orgs & their member rosters are strictly
+//    restricted to verified organization members / owner.
+// 2. Members CANNOT change their own role, CANNOT promote anyone to OWNER, and
+//    CANNOT remove the organization OWNER.
+// 3. Only OWNER/ADMIN may invite or cancel invitations; existing members cannot be
+//    re-invited; invitation status transitions are strictly validated (PENDING ->
+//    ACCEPTED | REJECTED | CANCELLED) with server-side expiration checks.
+// 4. animus_profiles stores public-safe directory fields ONLY (no private emails).
 // =============================================================================
 
 service cloud.firestore {
@@ -25,20 +26,37 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isOrgOwner() {
-      return isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    function orgDoc(orgId) {
+      return get(/databases/$(database)/documents/organizations/$(orgId));
+    }
+
+    function memberPath(orgId, uid) {
+      return /databases/$(database)/documents/organizations/$(orgId)/members/$(uid);
+    }
+
+    function isOrgMember(orgId) {
+      return isSignedIn() && exists(memberPath(orgId, request.auth.uid));
+    }
+
+    function actorMemberRole(orgId) {
+      return get(memberPath(orgId, request.auth.uid)).data.role;
+    }
+
+    function isOrgOwnerById(orgId) {
+      return isSignedIn() && orgDoc(orgId).data.ownerUid == request.auth.uid;
+    }
+
+    function isOrgOwnerOrAdmin(orgId) {
+      return isOrgOwnerById(orgId)
+        || (isOrgMember(orgId) && actorMemberRole(orgId) in ['OWNER', 'ADMIN']);
+    }
+
+    function isOrgModerator(orgId) {
+      return isOrgMember(orgId) && actorMemberRole(orgId) == 'MODERATOR';
     }
 
     function isValidCategory(cat) {
-      return cat in [
-        'Gaming',
-        'Development',
-        'Technology',
-        'Community',
-        'Education',
-        'Creative',
-        'Other'
-      ];
+      return cat in ['Gaming', 'Development', 'Technology', 'Community', 'Education', 'Creative', 'Other'];
     }
 
     function isValidVisibility(vis) {
@@ -46,9 +64,7 @@ service cloud.firestore {
     }
 
     function isValidLogoUrl(url) {
-      return url is string
-        && url.size() <= 300
-        && (url == '' || url.matches('^https://.*'));
+      return url is string && url.size() <= 300 && (url == '' || url.matches('^https://.*'));
     }
 
     function hasNoPrivilegeFields(data) {
@@ -61,27 +77,45 @@ service cloud.firestore {
 
     function isValidOrgContent(data) {
       return data.name is string
-        && data.name.size() >= 3
-        && data.name.size() <= 60
+        && data.name.size() >= 3 && data.name.size() <= 60
         && data.nameLower is string
-        && data.nameLower.size() >= 3
-        && data.nameLower.size() <= 60
+        && data.nameLower.size() >= 3 && data.nameLower.size() <= 60
         && data.description is string
-        && data.description.size() >= 10
-        && data.description.size() <= 500
+        && data.description.size() >= 10 && data.description.size() <= 500
         && isValidCategory(data.category)
         && isValidVisibility(data.visibility)
         && isValidLogoUrl(data.logoURL);
     }
 
     // -------------------------------------------------------------------------
-    // Organizations Collection: organizations/{organizationId}
+    // Public-Safe ANIMUS User Directory: animus_profiles/{uid} (ZERO emails!)
+    // -------------------------------------------------------------------------
+    match /animus_profiles/{uid} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.auth.uid == uid
+        && !('email' in request.resource.data)
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'displayName', 'avatarURL', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 2 && request.resource.data.username.size() <= 24
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 1 && request.resource.data.displayName.size() <= 50
+        && isValidLogoUrl(request.resource.data.avatarURL);
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Organizations: organizations/{organizationId}
     // -------------------------------------------------------------------------
     match /organizations/{organizationId} {
-      // PUBLIC orgs can be read/discovered; PRIVATE orgs are strictly owner-only.
-      allow get, list: if resource.data.visibility == 'PUBLIC' || isOrgOwner();
+      function isOrgOwner() {
+        return isSignedIn() && resource.data.ownerUid == request.auth.uid;
+      }
 
-      // Authenticated users may create organizations assigned strictly to themselves.
+      // PUBLIC orgs are discoverable; PRIVATE orgs are accessible to owner & active members only.
+      allow get, list: if resource.data.visibility == 'PUBLIC' || isOrgOwner() || isOrgMember(organizationId);
+
       allow create: if isSignedIn()
         && hasNoPrivilegeFields(request.resource.data)
         && request.resource.data.keys().hasOnly([
@@ -92,12 +126,10 @@ service cloud.firestore {
         && request.resource.data.organizationId == organizationId
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.ownerUsername is string
-        && request.resource.data.ownerUsername.size() >= 1
-        && request.resource.data.ownerUsername.size() <= 40
+        && request.resource.data.ownerUsername.size() >= 1 && request.resource.data.ownerUsername.size() <= 40
         && request.resource.data.status == 'active'
         && isValidOrgContent(request.resource.data);
 
-      // Only the verified owner may update permitted mutable fields.
       allow update: if isOrgOwner()
         && hasNoPrivilegeFields(request.resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
@@ -111,12 +143,133 @@ service cloud.firestore {
         && request.resource.data.status == resource.data.status
         && isValidOrgContent(request.resource.data);
 
-      // Only the verified owner may delete their organization document.
       allow delete: if isOrgOwner();
+
+      // -----------------------------------------------------------------------
+      // Organization Members: organizations/{organizationId}/members/{memberUid}
+      // -----------------------------------------------------------------------
+      match /members/{memberUid} {
+        // Private organization rosters are hidden from non-members.
+        allow get, list: if orgDoc(organizationId).data.visibility == 'PUBLIC'
+          || isOrgOwnerById(organizationId)
+          || isOrgMember(organizationId);
+
+        // Create: either OWNER bootstrapping self, or invited user accepting a valid PENDING non-expired invite.
+        allow create: if isSignedIn()
+          && request.auth.uid == memberUid
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.membershipStatus == 'active'
+          && isValidLogoUrl(request.resource.data.avatarURL)
+          && (
+            (
+              request.resource.data.role == 'OWNER'
+              && (isOrgOwnerById(organizationId) || getAfter(/databases/$(database)/documents/organizations/$(organizationId)).data.ownerUid == request.auth.uid)
+            )
+            ||
+            (
+              request.resource.data.role == 'MEMBER'
+              && request.resource.data.acceptedInvitationId is string
+              && get(/databases/$(database)/documents/organizations/$(organizationId)/invitations/$(request.resource.data.acceptedInvitationId)).data.invitedUid == request.auth.uid
+              && get(/databases/$(database)/documents/organizations/$(organizationId)/invitations/$(request.resource.data.acceptedInvitationId)).data.status == 'PENDING'
+              && request.time < get(/databases/$(database)/documents/organizations/$(organizationId)/invitations/$(request.resource.data.acceptedInvitationId)).data.expiresAt
+            )
+          );
+
+        // Role Update: NEVER self-edit, NEVER edit OWNER, NEVER assign OWNER.
+        allow update: if isSignedIn()
+          && request.auth.uid != memberUid
+          && resource.data.role != 'OWNER'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'updatedAt'])
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.username == resource.data.username
+          && request.resource.data.joinedAt == resource.data.joinedAt
+          && (
+            (isOrgOwnerById(organizationId) && request.resource.data.role in ['ADMIN', 'MODERATOR', 'MEMBER'])
+            ||
+            (isOrgMember(organizationId) && actorMemberRole(organizationId) == 'ADMIN'
+              && resource.data.role in ['MODERATOR', 'MEMBER']
+              && request.resource.data.role in ['MODERATOR', 'MEMBER'])
+          );
+
+        // Removal: OWNER can NEVER be removed; voluntary leave allowed for non-OWNER; RBAC hierarchy enforced.
+        allow delete: if isSignedIn()
+          && resource.data.role != 'OWNER'
+          && (
+            request.auth.uid == memberUid
+            || isOrgOwnerById(organizationId)
+            || (isOrgMember(organizationId) && actorMemberRole(organizationId) == 'ADMIN' && resource.data.role in ['MODERATOR', 'MEMBER'])
+            || (isOrgModerator(organizationId) && resource.data.role == 'MEMBER')
+          );
+      }
+
+      // -----------------------------------------------------------------------
+      // Organization Invitations: organizations/{organizationId}/invitations/{invitationId}
+      // -----------------------------------------------------------------------
+      match /invitations/{invitationId} {
+        allow get, list: if isSignedIn()
+          && (isOrgOwnerOrAdmin(organizationId) || resource.data.invitedUid == request.auth.uid);
+
+        allow create: if isOrgOwnerOrAdmin(organizationId)
+          && request.resource.data.invitationId == invitationId
+          && request.resource.data.organizationId == organizationId
+          && request.resource.data.invitedByUid == request.auth.uid
+          && request.resource.data.invitedUid is string
+          && request.resource.data.invitedUid != request.auth.uid
+          && !exists(memberPath(organizationId, request.resource.data.invitedUid))
+          && request.resource.data.status == 'PENDING'
+          && request.resource.data.expiresAt is timestamp
+          && request.resource.data.expiresAt > request.time;
+
+        // Safe status transitions from PENDING only; preserves history (delete forbidden).
+        allow update: if isSignedIn()
+          && resource.data.status == 'PENDING'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'respondedAt'])
+          && (
+            (resource.data.invitedUid == request.auth.uid
+              && request.resource.data.status == 'ACCEPTED'
+              && request.time < resource.data.expiresAt)
+            || (resource.data.invitedUid == request.auth.uid
+              && request.resource.data.status == 'REJECTED')
+            || (isOrgOwnerOrAdmin(organizationId)
+              && request.resource.data.status == 'CANCELLED')
+          );
+
+        allow delete: if false;
+      }
     }
 
     // -------------------------------------------------------------------------
-    // Default Deny Everything Else (members, invitations & group chat in Phases 07-08)
+    // User Membership Lookup Index: user_memberships/{uid}/orgs/{organizationId}
+    // -------------------------------------------------------------------------
+    match /user_memberships/{uid}/orgs/{organizationId} {
+      allow get, list: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isSignedIn() && request.auth.uid == uid;
+      allow delete: if isSignedIn() && (request.auth.uid == uid || isOrgOwnerOrAdmin(organizationId) || isOrgModerator(organizationId));
+      allow update: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Recipient Invitation Inbox Mirror: user_invitations/{uid}/items/{invitationId}
+    // -------------------------------------------------------------------------
+    match /user_invitations/{uid}/items/{invitationId} {
+      allow get, list: if isSignedIn() && request.auth.uid == uid;
+      allow create: if isSignedIn()
+        && request.resource.data.invitedUid == uid
+        && request.resource.data.invitedByUid == request.auth.uid
+        && request.resource.data.status == 'PENDING'
+        && isOrgOwnerOrAdmin(request.resource.data.organizationId);
+      allow update: if isSignedIn()
+        && resource.data.status == 'PENDING'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'respondedAt'])
+        && (
+          (request.auth.uid == uid && request.resource.data.status in ['ACCEPTED', 'REJECTED'])
+          || (isOrgOwnerOrAdmin(resource.data.organizationId) && request.resource.data.status == 'CANCELLED')
+        );
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Default Deny Everything Else (group chat hardened in Phase 08)
     // -------------------------------------------------------------------------
     match /{document=**} {
       allow read, write: if false;

@@ -9,27 +9,32 @@ import { escapeHtml } from '../../core/ui-feedback.js';
 
 export function renderOrganizationOverview(liveStats = null) {
   const isLive = Boolean(liveStats?.isLive);
+  const owned = Number(liveStats?.ownedCount ?? 0);
+  const joined = Number(liveStats?.joinedCount ?? 0);
+  const pendingInv = Number(liveStats?.pendingInvitationsCount ?? 0);
+  const total = owned + joined;
+
   const metrics = isLive
     ? [
         {
           label: 'Total Organizations',
-          value: String(liveStats.ownedCount ?? 0),
-          note: 'Owned orgs loaded (joined orgs in Phase 07)'
+          value: String(total),
+          note: 'Owned + Joined in project-echo-animus'
         },
         {
           label: 'Organizations Owned',
-          value: String(liveStats.ownedCount ?? 0),
-          note: liveStats.fromCache ? 'Measured · From 2m Zero-Waste Cache' : 'Measured · project-echo-animus'
+          value: String(owned),
+          note: liveStats.fromCache ? 'Measured · 2m Zero-Waste Cache' : 'Measured · project-echo-animus'
         },
         {
           label: 'Organizations Joined',
-          value: 'Phase 07',
-          note: 'Membership roster connects in Phase 07'
+          value: String(joined),
+          note: 'Accepted invitations (Member/Mod/Admin)'
         },
         {
           label: 'Pending Invitations',
-          value: 'Phase 07',
-          note: 'Invitation inbox connects in Phase 07'
+          value: String(pendingInv),
+          note: 'Synced with Global Notification Center'
         }
       ]
     : ANIMUS_OVERVIEW_METRICS;

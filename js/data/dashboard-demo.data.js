@@ -178,6 +178,11 @@ export const PROJECT_DOCS_LIST = Object.freeze([
     desc: 'All 20 development phases with objectives, deliverables, dependencies & completion criteria.'
   },
   {
+    title: 'Phase 07 Members & Invitations',
+    file: 'docs/PHASE_07_MEMBERS_INVITATIONS.md',
+    desc: 'Member directory, RBAC hierarchy, invitation workflow & hardened animus.rules.'
+  },
+  {
     title: 'Phase 06 Organization Management',
     file: 'docs/PHASE_06_ORGANIZATION_MANAGEMENT.md',
     desc: 'ANIMUS organizations/{id} CRUD, public discovery, Option A auth bridge & animus.rules.'

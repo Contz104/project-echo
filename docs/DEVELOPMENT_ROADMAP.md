@@ -1,9 +1,9 @@
 # PROJECT ECHO — 20-Phase Development Roadmap
 
 **Developer:** CONTZ104 | **Studio:** Starless Studio  
-**Current Active Phase:** **STAGE 02 — PHASE 06: GROUP CREATION & MANAGEMENT (Code & Rules Implemented — Pending Manual `animus.rules` Publish & Live CRUD Verification)**  
-**Completed Phases:** **STAGE 01 (Phases 01–04)** · **PHASE 05 (ANIMUS Interface)**  
-**Phases 07–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
+**Current Active Phase:** **STAGE 02 — PHASE 07: GROUP MEMBERS & INVITATION SYSTEM (Code & Rules Implemented — Pending Manual `animus.rules` Publish & Live Multi-Account Verification)**  
+**Completed / Built Phases:** **STAGE 01 (Phases 01–04)** · **PHASE 05 (ANIMUS Interface)** · **PHASE 06 (Organization CRUD)**  
+**Phases 08–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
 
 ---
 
@@ -43,13 +43,13 @@
 - **Dependencies:** Phase 04 approved.
 - **Completion Criteria:** Full responsive ANIMUS UI with loading/empty/error states ready for live database wiring.
 
-### PHASE 06: GROUP CREATION & MANAGEMENT *(IN PROGRESS — PENDING MANUAL `animus.rules` PUBLISH & LIVE FIREBASE TEST)*
+### PHASE 06: GROUP CREATION & MANAGEMENT *(COMPLETED — LIVE CRUD VERIFICATION DEPENDS ON MANUAL `animus.rules` PUBLISH)*
 - **Objective:** Enable CRUD management and search for ANIMUS organizations.
 - **Main Deliverables:** Create/Edit/Delete groups (with safe confirmation dialog), group settings, debounced group search, `project-echo-animus` Firestore integration + `animus.rules`.
 - **Dependencies:** Phase 05 approved.
 - **Completion Criteria:** Authorized owners/admins create, update, search, and safely delete organizations with Firestore Rules verified.
 
-### PHASE 07: GROUP MEMBERS & INVITATION SYSTEM *(PENDING)*
+### PHASE 07: GROUP MEMBERS & INVITATION SYSTEM *(IN PROGRESS — CODE & RULES IMPLEMENTED; PENDING MANUAL `animus.rules` PUBLISH & LIVE TEST)*
 - **Objective:** Implement organization membership directory, invite codes, and RBAC roles.
 - **Main Deliverables:** Member directory & profiles, invitation code generation, accept/reject invitations, remove members, RBAC enforcement (`Owner`, `Administrator`, `Moderator`, `Member`), member activity log.
 - **Dependencies:** Phase 06 approved.

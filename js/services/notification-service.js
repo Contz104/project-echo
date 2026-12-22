@@ -86,6 +86,7 @@ const INITIAL_SAMPLE_NOTIFICATIONS = Object.freeze([
 ]);
 
 let items = INITIAL_SAMPLE_NOTIFICATIONS.map((item) => ({ ...item }));
+let liveItems = [];
 const listeners = new Set();
 
 function emit() {
@@ -93,7 +94,7 @@ function emit() {
   const unreadCount = getUnreadCount();
   for (const listener of listeners) {
     try {
-      listener({ items: snapshot, unreadCount, isSampleMode: true });
+      listener({ items: snapshot, unreadCount, isSampleMode: liveItems.length === 0 });
     } catch (err) {
       console.error('[NotificationService] Listener error:', err);
     }
@@ -101,17 +102,17 @@ function emit() {
 }
 
 export function getNotifications(sourceFilter = 'all') {
-  const list = items.map((item) => ({ ...item }));
-  if (!sourceFilter || sourceFilter === 'all') return list;
-  return list.filter((item) => item.source === sourceFilter);
+  const merged = [...liveItems, ...items].map((item) => ({ ...item }));
+  if (!sourceFilter || sourceFilter === 'all') return merged;
+  return merged.filter((item) => item.source === sourceFilter);
 }
 
 export function getUnreadCount() {
-  return items.filter((item) => !item.read).length;
+  return [...liveItems, ...items].filter((item) => !item.read).length;
 }
 
 export function markAsRead(id) {
-  const target = items.find((item) => item.id === id);
+  const target = liveItems.find((item) => item.id === id) || items.find((item) => item.id === id);
   if (!target || target.read) return false;
   target.read = true;
   emit();
@@ -119,7 +120,7 @@ export function markAsRead(id) {
 }
 
 export function toggleRead(id) {
-  const target = items.find((item) => item.id === id);
+  const target = liveItems.find((item) => item.id === id) || items.find((item) => item.id === id);
   if (!target) return null;
   target.read = !target.read;
   emit();
@@ -128,7 +129,7 @@ export function toggleRead(id) {
 
 export function markAllAsRead() {
   let changed = false;
-  items.forEach((item) => {
+  [...liveItems, ...items].forEach((item) => {
     if (!item.read) {
       item.read = true;
       changed = true;
@@ -136,6 +137,32 @@ export function markAllAsRead() {
   });
   if (changed) emit();
   return changed;
+}
+
+/**
+ * Integrates real PENDING ANIMUS invitations into the Global Notification Center
+ * cleanly separated from sample notifications (isSample: false, zero background polling).
+ */
+export function syncLiveAnimusInvitations(pendingInvitations = []) {
+  liveItems = (pendingInvitations || []).map((inv) => ({
+    id: `live-animus-inv-${inv.invitationId}`,
+    source: 'animus',
+    sourceLabel: 'ANIMUS · Live Invite',
+    type: 'group_invitation',
+    title: `Organization Invite: ${inv.organizationName || 'ANIMUS Organization'}`,
+    description: `@${inv.invitedByUsername || 'admin'} invited you to join this organization.`,
+    timestampLabel: 'Live · Pending Invitation',
+    read: false,
+    route: '/animus/invitations',
+    isSample: false
+  }));
+  emit();
+}
+
+export function clearLiveNotifications() {
+  if (liveItems.length === 0) return;
+  liveItems = [];
+  emit();
 }
 
 export function clearAllNotifications() {
@@ -162,5 +189,7 @@ export const notificationService = Object.freeze({
   markAllAsRead,
   clearAllNotifications,
   restoreSampleNotifications,
+  syncLiveAnimusInvitations,
+  clearLiveNotifications,
   subscribe: subscribeNotifications
 });

@@ -13,13 +13,18 @@ import { renderOrganizationEmptyState } from './organization-empty-state.js';
 import { renderOrganizationCard } from './organization-card.js';
 import { ANIMUS_QUICK_ACTIONS, ANIMUS_SAMPLE_ORGANIZATIONS } from './animus-demo.data.js';
 import { organizationService } from '../../services/organization-service.js';
+import { membershipService } from '../../services/membership-service.js';
+import { invitationService } from '../../services/invitation-service.js';
 import { divisionAuthBridge } from '../../services/division-auth-bridge.js';
+import { INVITATION_STATUS, ORG_ROLES } from '../../models/animus-membership.model.js';
 import { getState } from '../../core/store.js';
 import { escapeHtml } from '../../core/ui-feedback.js';
 
 export function renderAnimusDashboard(outlet) {
   let showSampleCards = false;
   let liveOwned = null;
+  let liveJoinedCount = 0;
+  let livePendingInvCount = 0;
   let liveError = null;
   let needsAnimusUnlock = false;
   let currentAnimusUid = null;
@@ -187,7 +192,15 @@ export function renderAnimusDashboard(outlet) {
       unlockHtml,
       errorHtml,
       renderOrganizationOverview(
-        isLiveConnected ? { isLive: true, ownedCount: liveOwned.length, fromCache } : null
+        isLiveConnected
+          ? {
+              isLive: true,
+              ownedCount: liveOwned.length,
+              joinedCount: liveJoinedCount,
+              pendingInvitationsCount: livePendingInvCount,
+              fromCache
+            }
+          : null
       ),
       quickActionsHtml,
       orgListHtml,
@@ -220,11 +233,18 @@ export function renderAnimusDashboard(outlet) {
 
       needsAnimusUnlock = false;
       currentAnimusUid = animusUser.uid;
-      const res = await organizationService.fetchOwnedOrganizations({ pageSize: 12 });
+      await membershipService.syncAnimusDirectoryProfile();
+      const [ownedRes, memRes, invRes] = await Promise.all([
+        organizationService.fetchOwnedOrganizations({ pageSize: 12 }),
+        membershipService.fetchUserMemberships({ pageSize: 20 }),
+        invitationService.fetchIncomingInvitations({ pageSize: 20 })
+      ]);
       if (disposed) return;
 
-      liveOwned = res.items;
-      fromCache = res.fromCache;
+      liveOwned = ownedRes.items;
+      liveJoinedCount = memRes.items.filter((m) => m.role !== ORG_ROLES.OWNER).length;
+      livePendingInvCount = invRes.items.filter((i) => i.effectiveStatus === INVITATION_STATUS.PENDING).length;
+      fromCache = ownedRes.fromCache;
       liveError = null;
       render();
     } catch (err) {

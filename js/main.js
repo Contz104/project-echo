@@ -28,6 +28,8 @@ import { renderAnimusDashboard } from './modules/animus/animus-dashboard.js';
 import { renderCreateOrganizationView } from './modules/animus/organization-create.js';
 import { renderOrganizationDetailsView } from './modules/animus/organization-details.js';
 import { renderEditOrganizationView } from './modules/animus/organization-edit.js';
+import { renderInvitationsInboxView } from './modules/animus/invitations-inbox.js';
+import { renderAnimusMembersHubView } from './modules/animus/member-directory-hub.js';
 import {
   renderAnimusOrganizationsView,
   renderAnimusDiscoverView,
@@ -184,13 +186,7 @@ function bootstrapEchoApp() {
       theme: 'animus',
       access: 'division-protected',
       divisionId: 'animus',
-      render: (outlet) =>
-        renderAnimusPlaceholderRoute(outlet, {
-          route: '/animus/invitations',
-          title: 'Organization Invitations',
-          phase: 'Phase 07',
-          description: 'Manage incoming invitations, generate invite codes, and accept or reject organization invites.'
-        })
+      render: (outlet, ctx) => renderInvitationsInboxView(outlet, ctx)
     },
     {
       path: '/animus/activity',
@@ -202,7 +198,7 @@ function bootstrapEchoApp() {
         renderAnimusPlaceholderRoute(outlet, {
           route: '/animus/activity',
           title: 'Organization Activity',
-          phase: 'Phase 06–07',
+          phase: 'Phase 08',
           description: 'Chronological audit feed for organization updates, member changes, and role adjustments.',
           includeActivity: true
         })
@@ -213,13 +209,7 @@ function bootstrapEchoApp() {
       theme: 'animus',
       access: 'division-protected',
       divisionId: 'animus',
-      render: (outlet) =>
-        renderAnimusPlaceholderRoute(outlet, {
-          route: '/animus/members',
-          title: 'Member Directory',
-          phase: 'Phase 07',
-          description: 'Inspect organization rosters and enforce Owner, Administrator, Moderator, and Member RBAC roles.'
-        })
+      render: (outlet, ctx) => renderAnimusMembersHubView(outlet, ctx)
     },
     {
       path: '/animus/create',

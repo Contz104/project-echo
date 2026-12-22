@@ -44,6 +44,11 @@ Because PROJECT ECHO runs in the user's browser (HTML/CSS/JS), any user can open
   - Enforces public/private visibility separation: `PUBLIC` organizations are readable in discovery, while `PRIVATE` organizations are readable **strictly** by `ownerUid == request.auth.uid`.
   - Enforces immutable `organizationId`, `ownerUid`, `ownerUsername`, `createdAt`, and `status`; blocks client privilege injection (`hasNoPrivilegeFields()`).
   - Restricts `update` and `delete` strictly to the verified `ownerUid` and allows only permitted mutable fields (`affectedKeys().hasOnly(...)`).
+- **Phase 07 ANIMUS Members, Roles & Invitations Rules (`firestore-rules/animus.rules` — Ready for Manual Publish):**
+  - Restricts `PRIVATE` organization member rosters strictly to verified organization members/owner.
+  - Enforces server-side RBAC hierarchy (`OWNER > ADMIN > MODERATOR > MEMBER`): blocks self-role edits, blocks promoting anyone to `OWNER`, blocks removing `OWNER`, and restricts invitation creation/cancellation to `OWNER`/`ADMIN`.
+  - Prevents inviting existing members (`!exists(memberPath(...))`), enforces `PENDING -> ACCEPTED | REJECTED | CANCELLED` state transitions with server-side `request.time < expiresAt`, and blocks invitation deletion to preserve audit history.
+  - Enforces zero private emails inside `animus_profiles/{uid}` (`!('email' in request.resource.data)`).
 - **No Test Mode Ever:** Never publish `allow read, write: if true;` in any project.
 
 ---
