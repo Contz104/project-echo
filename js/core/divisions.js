@@ -8,9 +8,9 @@ export const PLATFORM_INFO = Object.freeze({
   tagline: 'Every Memory Leaves an Echo.',
   developer: 'CONTZ104',
   studio: 'Starless Studio',
-  phase: 'PHASE 05 — ANIMUS INTERFACE',
-  phaseNumber: '05',
-  version: '0.5.0-animus-ui',
+  phase: 'PHASE 06 — ANIMUS ORGANIZATION MANAGEMENT',
+  phaseNumber: '06',
+  version: '0.6.0-animus-crud',
   budgetPolicy: 'RM0 (100% Free — GitHub Pages + Firebase Spark Plan)',
   storagePolicy: 'Firebase Storage Strictly Disabled'
 });

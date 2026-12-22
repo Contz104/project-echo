@@ -1,9 +1,123 @@
 rules_version = '2';
 
-// PROJECT ECHO — DIVISION 01: ANIMUS (Organization Management)
-// Phase 01 Baseline: Deny-by-default until Phases 06-08 membership & role rules are activated.
+// =============================================================================
+// PROJECT ECHO — DIVISION 01: ANIMUS (project-echo-animus)
+// Phase 06 Firestore Security Rules — Organization Creation & Management
+//
+// IMPORTANT: Review and manually publish in Firebase Console ->
+// Project Echo Animus -> Build -> Firestore Database -> Rules -> Publish.
+// Do NOT auto-deploy without developer approval.
+//
+// Security Guarantees:
+// 1. PUBLIC organizations are readable for public discovery; PRIVATE organizations
+//    are strictly readable ONLY by their verified ownerUid.
+// 2. Only authenticated ANIMUS users may create organizations, and ownerUid MUST
+//    equal request.auth.uid (prevents impersonation).
+// 3. Only the verified ownerUid may update or delete an organization.
+// 4. Immutable fields (organizationId, ownerUid, ownerUsername, createdAt, status)
+//    cannot be modified by client updates; privilege/admin fields are prohibited.
+// =============================================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOrgOwner() {
+      return isSignedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+
+    function isValidCategory(cat) {
+      return cat in [
+        'Gaming',
+        'Development',
+        'Technology',
+        'Community',
+        'Education',
+        'Creative',
+        'Other'
+      ];
+    }
+
+    function isValidVisibility(vis) {
+      return vis in ['PUBLIC', 'PRIVATE'];
+    }
+
+    function isValidLogoUrl(url) {
+      return url is string
+        && url.size() <= 300
+        && (url == '' || url.matches('^https://.*'));
+    }
+
+    function hasNoPrivilegeFields(data) {
+      return !('role' in data)
+        && !('roles' in data)
+        && !('isAdmin' in data)
+        && !('admin' in data)
+        && !('permissions' in data);
+    }
+
+    function isValidOrgContent(data) {
+      return data.name is string
+        && data.name.size() >= 3
+        && data.name.size() <= 60
+        && data.nameLower is string
+        && data.nameLower.size() >= 3
+        && data.nameLower.size() <= 60
+        && data.description is string
+        && data.description.size() >= 10
+        && data.description.size() <= 500
+        && isValidCategory(data.category)
+        && isValidVisibility(data.visibility)
+        && isValidLogoUrl(data.logoURL);
+    }
+
+    // -------------------------------------------------------------------------
+    // Organizations Collection: organizations/{organizationId}
+    // -------------------------------------------------------------------------
+    match /organizations/{organizationId} {
+      // PUBLIC orgs can be read/discovered; PRIVATE orgs are strictly owner-only.
+      allow get, list: if resource.data.visibility == 'PUBLIC' || isOrgOwner();
+
+      // Authenticated users may create organizations assigned strictly to themselves.
+      allow create: if isSignedIn()
+        && hasNoPrivilegeFields(request.resource.data)
+        && request.resource.data.keys().hasOnly([
+          'organizationId', 'name', 'nameLower', 'description',
+          'category', 'visibility', 'ownerUid', 'ownerUsername',
+          'logoURL', 'createdAt', 'updatedAt', 'status'
+        ])
+        && request.resource.data.organizationId == organizationId
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUsername is string
+        && request.resource.data.ownerUsername.size() >= 1
+        && request.resource.data.ownerUsername.size() <= 40
+        && request.resource.data.status == 'active'
+        && isValidOrgContent(request.resource.data);
+
+      // Only the verified owner may update permitted mutable fields.
+      allow update: if isOrgOwner()
+        && hasNoPrivilegeFields(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'name', 'nameLower', 'description', 'category',
+          'visibility', 'logoURL', 'updatedAt'
+        ])
+        && request.resource.data.organizationId == resource.data.organizationId
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.ownerUsername == resource.data.ownerUsername
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.status == resource.data.status
+        && isValidOrgContent(request.resource.data);
+
+      // Only the verified owner may delete their organization document.
+      allow delete: if isOrgOwner();
+    }
+
+    // -------------------------------------------------------------------------
+    // Default Deny Everything Else (members, invitations & group chat in Phases 07-08)
+    // -------------------------------------------------------------------------
     match /{document=**} {
       allow read, write: if false;
     }

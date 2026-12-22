@@ -13,6 +13,7 @@
 import { getFirebaseProject, isProjectConfigured } from '../firebase/firebase-registry.js';
 import { validateEmail, validatePassword, validateRegistrationInput } from '../models/identity.model.js';
 import { identityProfileService } from './identity-service.js';
+import { divisionAuthBridge } from './division-auth-bridge.js';
 
 const FRIENDLY_AUTH_ERRORS = Object.freeze({
   'auth/email-already-in-use': 'An account with this email address already exists. Try signing in instead.',
@@ -175,6 +176,7 @@ export async function loginAccount({ email, password, rememberSession = true }) 
  */
 export async function logoutAccount() {
   identityProfileService.clearCachedProfiles();
+  await divisionAuthBridge.signOutDivision('animus');
   if (!isIdentityFirebaseReady()) {
     return { signedOut: true, mode: 'demo' };
   }

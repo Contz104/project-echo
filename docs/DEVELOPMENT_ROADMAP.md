@@ -1,9 +1,9 @@
 # PROJECT ECHO — 20-Phase Development Roadmap
 
 **Developer:** CONTZ104 | **Studio:** Starless Studio  
-**Current Active Phase:** **STAGE 02 — PHASE 05: ANIMUS INTERFACE (Implemented — Awaiting Review & Approval)**  
-**Completed / Ready Phases:** **STAGE 01 (Phases 01–04 Completed; Phase 03 live Firebase test pending manual `identity.rules` publish)**  
-**Phases 06–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
+**Current Active Phase:** **STAGE 02 — PHASE 06: GROUP CREATION & MANAGEMENT (Code & Rules Implemented — Pending Manual `animus.rules` Publish & Live CRUD Verification)**  
+**Completed Phases:** **STAGE 01 (Phases 01–04)** · **PHASE 05 (ANIMUS Interface)**  
+**Phases 07–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
 
 ---
 
@@ -37,13 +37,13 @@
 
 ## STAGE 02 — ANIMUS (Organization Management)
 
-### PHASE 05: ANIMUS INTERFACE *(IMPLEMENTED — AWAITING REVIEW & APPROVAL)*
+### PHASE 05: ANIMUS INTERFACE *(COMPLETED)*
 - **Objective:** Build the ANIMUS futuristic white/grey/red organization UI.
 - **Main Deliverables:** ANIMUS dashboard, organization overview, paginated group directory, group profile layout.
 - **Dependencies:** Phase 04 approved.
 - **Completion Criteria:** Full responsive ANIMUS UI with loading/empty/error states ready for live database wiring.
 
-### PHASE 06: GROUP CREATION & MANAGEMENT *(PENDING)*
+### PHASE 06: GROUP CREATION & MANAGEMENT *(IN PROGRESS — PENDING MANUAL `animus.rules` PUBLISH & LIVE FIREBASE TEST)*
 - **Objective:** Enable CRUD management and search for ANIMUS organizations.
 - **Main Deliverables:** Create/Edit/Delete groups (with safe confirmation dialog), group settings, debounced group search, `project-echo-animus` Firestore integration + `animus.rules`.
 - **Dependencies:** Phase 05 approved.

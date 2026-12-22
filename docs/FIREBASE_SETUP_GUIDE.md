@@ -730,4 +730,16 @@ Untuk membenarkan pendaftaran dan profil pengguna berfungsi pada projek **`Proje
 2. Klik **Build -> Firestore Database -> tab Rules**.
 3. Salin keseluruhan isi fail tempatan `firestore-rules/identity.rules` dan tampalkan ke dalam editor Firebase Console.
 4. Klik **Publish** dan pastikan mesej hijau *"Rules published"* muncul.
-5. Jangan ubah rules bagi 5 projek divisyen lain buat masa ini — ia kekal berkunci selamat sehingga fasa masing-masing.
+5. Jangan ubah rules bagi 4 projek divisyen lain buat masa ini — ia kekal berkunci selamat sehingga fasa masing-masing.
+
+---
+
+## Tambahan Fasa 06: Cara Menerbitkan `animus.rules` Secara Manual (ANIMUS Organizations)
+
+Selepas Fasa 06 dibina, fail `firestore-rules/animus.rules` mengawal keselamatan koleksi `organizations/{organizationId}` (pemisahan organisasi `PUBLIC` vs `PRIVATE`, pengesahan pemilik `ownerUid`, dan perlindungan daripada pengubahsuaian medan tidak dibenarkan):
+
+1. Buka `https://console.firebase.google.com` dan pilih projek **`Project Echo Animus`** (`project-echo-animus`).
+2. Klik **Build -> Firestore Database -> tab Rules**.
+3. Salin keseluruhan isi fail tempatan `firestore-rules/animus.rules` dan tampalkan ke dalam editor Firebase Console.
+4. Klik **Publish** dan sahkan mesej hijau *"Rules published"* muncul.
+5. Pastikan **Authentication -> Sign-in method -> Email/Password** aktif pada `project-echo-animus` supaya Option A (*Unlock ANIMUS Division Session*) berfungsi dengan lancar.

@@ -40,6 +40,10 @@ Because PROJECT ECHO runs in the user's browser (HTML/CSS/JS), any user can open
   - Enforces strict document ownership (`request.auth.uid == userId`) on `users/{userId}` with `allow list: if false;` (prevents scraping user emails).
   - Enforces immutable identity fields (`uid`, `username`, `email`, `accountStatus`, `createdAt`) and blocks privilege injection (`role`, `isAdmin`, `permissions`) via `hasNoPrivilegeFields()` and `affectedKeys().hasOnly(...)`.
   - Enforces atomic, immutable username uniqueness via `usernames/{username}` (`!exists(...)` + `allow update, delete: if false;`).
+- **Phase 06 ANIMUS Organization Rules (`firestore-rules/animus.rules` — Ready for Manual Publish):**
+  - Enforces public/private visibility separation: `PUBLIC` organizations are readable in discovery, while `PRIVATE` organizations are readable **strictly** by `ownerUid == request.auth.uid`.
+  - Enforces immutable `organizationId`, `ownerUid`, `ownerUsername`, `createdAt`, and `status`; blocks client privilege injection (`hasNoPrivilegeFields()`).
+  - Restricts `update` and `delete` strictly to the verified `ownerUid` and allows only permitted mutable fields (`affectedKeys().hasOnly(...)`).
 - **No Test Mode Ever:** Never publish `allow read, write: if true;` in any project.
 
 ---

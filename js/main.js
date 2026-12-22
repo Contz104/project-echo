@@ -25,6 +25,9 @@ import { renderForgotPasswordView } from './modules/auth/forgot-password.js';
 import { renderProfileView } from './modules/profile/profile.js';
 import { renderNotificationsView } from './modules/notifications/notifications.js';
 import { renderAnimusDashboard } from './modules/animus/animus-dashboard.js';
+import { renderCreateOrganizationView } from './modules/animus/organization-create.js';
+import { renderOrganizationDetailsView } from './modules/animus/organization-details.js';
+import { renderEditOrganizationView } from './modules/animus/organization-edit.js';
 import {
   renderAnimusOrganizationsView,
   renderAnimusDiscoverView,
@@ -224,13 +227,23 @@ function bootstrapEchoApp() {
       theme: 'animus',
       access: 'division-protected',
       divisionId: 'animus',
-      render: (outlet) =>
-        renderAnimusPlaceholderRoute(outlet, {
-          route: '/animus/create',
-          title: 'Create Organization',
-          phase: 'Phase 06',
-          description: 'Create new ANIMUS organizations with custom descriptions, emblems, and Firestore integration.'
-        })
+      render: (outlet, ctx) => renderCreateOrganizationView(outlet, ctx)
+    },
+    {
+      path: '/animus/org/:organizationId',
+      title: 'Organization Details — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet, ctx) => renderOrganizationDetailsView(outlet, ctx)
+    },
+    {
+      path: '/animus/org/:organizationId/edit',
+      title: 'Edit Organization — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet, ctx) => renderEditOrganizationView(outlet, ctx)
     },
     {
       path: '/animus/settings',

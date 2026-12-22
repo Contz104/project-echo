@@ -7,6 +7,7 @@
 import { BaseFirebaseService } from './base.service.js';
 
 export const ANIMUS_COLLECTIONS = Object.freeze([
+  'organizations',
   'groups',
   'group_members',
   'invitations',

@@ -32,11 +32,11 @@ Runtime safety guards in `js/firebase/firebase-registry.js` and `js/firebase/ser
 - **`notifications`**: Global Notification Centre records (`type`, `title`, `description`, `targetRoute`, `read`, `createdAt`) (Phase 04).
 
 ### Project 01 — ANIMUS (Organization Management)
-- **`groups`**: Organization records (`name`, `description`, `iconRef`, `ownerId`, `settings`, `memberCount`, `createdAt`).
-- **`group_members`**: Membership & organization RBAC (`groupId`, `userId`, `userEmail`, `role`: `owner | administrator | moderator | member`, `joinedAt`).
-- **`invitations`**: Invite codes & direct invitations (`groupId`, `code`, `invitedEmail`, `status`: `pending | accepted | rejected | expired`, `createdBy`).
-- **`group_messages`**: Private member-only group chat (`groupId`, `senderId`, `senderName`, `text`, `replyToId`, `createdAt`, `moderated`).
-- **`group_activity`**: Lightweight audit feed of membership & settings updates.
+- **`organizations`** *(Active in Phase 06)*: Core organization records (`organizationId`, `name`, `nameLower`, `description`, `category`, `visibility`: `PUBLIC | PRIVATE`, `ownerUid`, `ownerUsername`, `logoURL`, `createdAt`, `updatedAt`, `status`).
+- **`group_members`** *(Phase 07)*: Membership & organization RBAC (`groupId`, `userId`, `userEmail`, `role`: `owner | administrator | moderator | member`, `joinedAt`).
+- **`invitations`** *(Phase 07)*: Invite codes & direct invitations (`groupId`, `code`, `invitedEmail`, `status`: `pending | accepted | rejected | expired`, `createdBy`).
+- **`group_messages`** *(Phase 08)*: Private member-only group chat (`groupId`, `senderId`, `senderName`, `text`, `replyToId`, `createdAt`, `moderated`).
+- **`group_activity`** *(Phase 07)*: Lightweight audit feed of membership & settings updates.
 
 ### Project 02 — THE BROTHERHOOD (Team Management)
 - **`teams`**: Teams belonging to an ANIMUS organization via `organizationId` (`organizationId`, `name`, `description`, `iconRef`, `capacity`, `createdBy`, `createdAt`). No hardcoded limit on teams per organization.

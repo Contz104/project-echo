@@ -53,6 +53,16 @@ export function buildBreadcrumbTrail(path = '/') {
     ];
   }
 
+  if (normalized.startsWith('/animus/org/')) {
+    const isEdit = normalized.endsWith('/edit');
+    return [
+      rootCrumb,
+      { label: 'ANIMUS', route: '/animus', current: false },
+      { label: 'My Organizations', route: '/animus/organizations', current: false },
+      { label: isEdit ? 'Edit Organization' : 'Organization Details', route: normalized, current: true }
+    ];
+  }
+
   const division = DIVISIONS.find((div) => div.route === normalized);
   if (division) {
     return [
