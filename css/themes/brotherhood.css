@@ -1,0 +1,34 @@
+/* ==========================================================================
+   DIVISION 02 — THE BROTHERHOOD Theme Foundation
+   Purpose: Team Management
+   Visual Identity: Black, Crimson Red & Burnished Gold
+   ========================================================================== */
+
+:root[data-theme="brotherhood"] {
+  --font-display: var(--font-historical);
+
+  --bg-canvas: #09090b;
+  --bg-header: rgba(14, 12, 13, 0.94);
+  --bg-surface: #141214;
+  --bg-surface-hover: #1e191c;
+  --bg-elevated: #1b1719;
+  --bg-pattern: radial-gradient(circle at 80% 0%, rgba(185, 28, 28, 0.14), transparent 50%);
+
+  --text-primary: #f5f2eb;
+  --text-secondary: #d4c9bc;
+  --text-muted: #a39585;
+
+  --accent-primary: #c81e2b;
+  --accent-secondary: #d4a64a;
+  --accent-soft: rgba(212, 166, 74, 0.14);
+  --accent-contrast: #ffffff;
+
+  --border-subtle: rgba(212, 166, 74, 0.22);
+  --border-strong: rgba(212, 166, 74, 0.45);
+
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="brotherhood"] .eyebrow {
+  color: var(--accent-secondary);
+}

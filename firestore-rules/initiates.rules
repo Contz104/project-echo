@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// PROJECT ECHO — DIVISION 04: INITIATES (Knowledge & Archives)
+// Phase 01 Baseline: Deny-by-default until Phase 16 codex & submission moderation rules are activated.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

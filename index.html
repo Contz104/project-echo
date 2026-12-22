@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="echo-core">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="PROJECT ECHO — Every Memory Leaves an Echo. A fan-made, non-commercial digital ecosystem by Starless Studio (CONTZ104)." />
+  <meta name="theme-color" content="#0d0f12" />
+  <title>PROJECT ECHO — Every Memory Leaves an Echo</title>
+
+  <!-- Favicon (Original Starless Studio / Project Echo Vector Emblem) -->
+  <link rel="icon" type="image/svg+xml" href="./assets/svg/echo-emblem.svg" />
+
+  <!-- Typography (Free Google Fonts with graceful system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Global Foundation Styles -->
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/global.css" />
+
+  <!-- Division-Specific Theme Foundations -->
+  <link rel="stylesheet" href="./css/themes/echo-core.css" />
+  <link rel="stylesheet" href="./css/themes/animus.css" />
+  <link rel="stylesheet" href="./css/themes/brotherhood.css" />
+  <link rel="stylesheet" href="./css/themes/eagle-vision.css" />
+  <link rel="stylesheet" href="./css/themes/initiates.css" />
+  <link rel="stylesheet" href="./css/themes/abstergo.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to main content</a>
+
+  <div class="echo-shell" id="echo-shell">
+    <!-- Persistent Global Header (mounted by js/components/navbar.js) -->
+    <header id="app-header" class="echo-header" role="banner"></header>
+
+    <!-- Dynamic SPA View Container (mounted by js/core/router.js) -->
+    <main id="app-main" class="echo-main" role="main" tabindex="-1" aria-live="polite">
+      <div class="echo-container">
+        <div class="state-card state-loading" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="state-title">Synchronizing PROJECT ECHO...</p>
+          <p class="state-desc">Initializing modular SPA core and division theme engine.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Persistent Fan Disclaimer & Studio Footer (mounted by js/components/footer.js) -->
+    <footer id="app-footer" class="echo-footer" role="contentinfo"></footer>
+  </div>
+
+  <!-- Global Accessible Toast & Confirmation Dialog Layer -->
+  <div id="echo-toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="echo-modal-root" class="modal-root" hidden></div>
+
+  <noscript>
+    <div class="noscript-banner">
+      PROJECT ECHO requires JavaScript (ES Modules) to run. Please enable JavaScript in your browser.
+    </div>
+  </noscript>
+
+  <!-- Native ES Module Entry Point (GitHub Pages Compatible, Zero Build Step) -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

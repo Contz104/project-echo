@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="PROJECT ECHO Original Emblem">
+  <!-- Original Geometric Echo Ripple & Compass Crest for Starless Studio / PROJECT ECHO -->
+  <defs>
+    <linearGradient id="echoCrimson" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#9f1239" />
+    </linearGradient>
+  </defs>
+  <!-- Outer Echo Ring -->
+  <circle cx="64" cy="64" r="56" stroke="currentColor" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="10 6" />
+  <!-- Secondary Resonance Ring -->
+  <circle cx="64" cy="64" r="44" stroke="url(#echoCrimson)" stroke-width="2.5" />
+  <!-- Outer Geometric Prism -->
+  <polygon points="64,14 104,64 64,114 24,64" stroke="currentColor" stroke-width="3" fill="none" />
+  <!-- Inner Memory Apex -->
+  <polygon points="64,30 88,78 64,66 40,78" fill="url(#echoCrimson)" />
+  <!-- Central Echo Core Node -->
+  <circle cx="64" cy="64" r="5" fill="#ffffff" />
+</svg>

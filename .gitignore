@@ -1,0 +1,29 @@
+# PROJECT ECHO — Git Ignore Rules
+# Protects local developer files, sensitive keys, and temporary files.
+
+# Never commit secret service accounts or environment files
+.env
+.env.local
+.env.*.local
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Optional local-only Firebase config overrides (if developer uses local overrides)
+js/firebase/configs/*.local.js
+
+# OS & Editor generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Local test / scratch artifacts
+node_modules/
+dist/
+.firebase/
+firebase-debug.log
+firestore-debug.log

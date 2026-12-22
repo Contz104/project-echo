@@ -1,0 +1,30 @@
+/* ==========================================================================
+   DIVISION 04 — INITIATES Theme Foundation
+   Purpose: Knowledge & Archives
+   Visual Identity: Historical parchment, warm brown & dark archival ink
+   ========================================================================== */
+
+:root[data-theme="initiates"] {
+  --font-display: var(--font-historical);
+
+  --bg-canvas: #efe5d1;
+  --bg-header: rgba(244, 236, 220, 0.95);
+  --bg-surface: #f9f3e6;
+  --bg-surface-hover: #ede0c6;
+  --bg-elevated: #f2e8d4;
+  --bg-pattern: radial-gradient(circle at 15% 15%, rgba(120, 74, 34, 0.08), transparent 55%);
+
+  --text-primary: #261b12;
+  --text-secondary: #4e3b2a;
+  --text-muted: #765c45;
+
+  --accent-primary: #7c3a21;
+  --accent-secondary: #5a2a17;
+  --accent-soft: rgba(124, 58, 33, 0.12);
+  --accent-contrast: #fffaf0;
+
+  --border-subtle: #d5c3a3;
+  --border-strong: #b2966d;
+
+  --shadow-card: 0 4px 14px rgba(58, 38, 18, 0.1);
+}

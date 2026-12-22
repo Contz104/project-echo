@@ -1,0 +1,36 @@
+/* ==========================================================================
+   DIVISION 01 — ANIMUS Theme Foundation
+   Purpose: Organization Management
+   Visual Identity: Modern futuristic white, grey & red digital database
+   ========================================================================== */
+
+:root[data-theme="animus"] {
+  --font-display: var(--font-tech);
+
+  --bg-canvas: #f3f5f8;
+  --bg-header: rgba(255, 255, 255, 0.94);
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #eef2f6;
+  --bg-elevated: #f8fafc;
+  --bg-pattern:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-primary: #d91c2b;
+  --accent-secondary: #991b1b;
+  --accent-soft: rgba(217, 28, 43, 0.1);
+  --accent-contrast: #ffffff;
+
+  --border-subtle: #dde3ec;
+  --border-strong: #c1cbd9;
+
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="animus"] body {
+  background-size: 28px 28px;
+}

@@ -1,0 +1,29 @@
+/* ==========================================================================
+   PROJECT ECHO — Core Hub Theme (Default)
+   Visual Identity: Obsidian Slate, Crisp Alabaster, Crimson Resonance
+   ========================================================================== */
+
+:root[data-theme="echo-core"] {
+  --font-display: var(--font-tech);
+
+  --bg-canvas: #0d0f12;
+  --bg-header: rgba(15, 18, 24, 0.92);
+  --bg-surface: #151921;
+  --bg-surface-hover: #1d232e;
+  --bg-elevated: #1c222d;
+  --bg-pattern: radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.08), transparent 45%);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #e11d48;
+  --accent-secondary: #f43f5e;
+  --accent-soft: rgba(225, 29, 72, 0.14);
+  --accent-contrast: #ffffff;
+
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.34);
+
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}

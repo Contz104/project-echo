@@ -1,0 +1,36 @@
+/* ==========================================================================
+   DIVISION 03 — EAGLE VISION Theme Foundation
+   Purpose: Exploration & Location Intelligence
+   Visual Identity: Dark exploration, historical map grey, muted red & gold
+   ========================================================================== */
+
+:root[data-theme="eagle-vision"] {
+  --font-display: var(--font-tech);
+
+  --bg-canvas: #121518;
+  --bg-header: rgba(20, 24, 28, 0.94);
+  --bg-surface: #1b2026;
+  --bg-surface-hover: #252c34;
+  --bg-elevated: #222830;
+  --bg-pattern:
+    radial-gradient(circle at 50% 0%, rgba(196, 155, 84, 0.09), transparent 55%),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 18px);
+
+  --text-primary: #eceae4;
+  --text-secondary: #bfc4c9;
+  --text-muted: #8b949e;
+
+  --accent-primary: #a94442;
+  --accent-secondary: #c49b54;
+  --accent-soft: rgba(196, 155, 84, 0.14);
+  --accent-contrast: #ffffff;
+
+  --border-subtle: rgba(196, 155, 84, 0.2);
+  --border-strong: rgba(196, 155, 84, 0.4);
+
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="eagle-vision"] .eyebrow {
+  color: var(--accent-secondary);
+}
