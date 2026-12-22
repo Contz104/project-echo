@@ -23,6 +23,17 @@ const STATIC_ROUTE_LABELS = Object.freeze({
   '/forgot-password': 'Reset Password'
 });
 
+const ANIMUS_SUB_LABELS = Object.freeze({
+  '/animus/organizations': 'My Organizations',
+  '/animus/discover': 'Discover Organizations',
+  '/animus/invitations': 'Invitations',
+  '/animus/activity': 'Organization Activity',
+  '/animus/members': 'Member Directory',
+  '/animus/manage': 'Organization Management',
+  '/animus/create': 'Create Organization',
+  '/animus/settings': 'ANIMUS Settings'
+});
+
 /**
  * Pure helper returning an ordered breadcrumb trail for any hash path.
  */
@@ -32,6 +43,14 @@ export function buildBreadcrumbTrail(path = '/') {
 
   if (normalized === '/') {
     return [rootCrumb];
+  }
+
+  if (ANIMUS_SUB_LABELS[normalized]) {
+    return [
+      rootCrumb,
+      { label: 'ANIMUS', route: '/animus', current: false },
+      { label: ANIMUS_SUB_LABELS[normalized], route: normalized, current: true }
+    ];
   }
 
   const division = DIVISIONS.find((div) => div.route === normalized);

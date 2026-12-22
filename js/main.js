@@ -24,6 +24,13 @@ import { renderRegisterView } from './modules/auth/register.js';
 import { renderForgotPasswordView } from './modules/auth/forgot-password.js';
 import { renderProfileView } from './modules/profile/profile.js';
 import { renderNotificationsView } from './modules/notifications/notifications.js';
+import { renderAnimusDashboard } from './modules/animus/animus-dashboard.js';
+import {
+  renderAnimusOrganizationsView,
+  renderAnimusDiscoverView,
+  renderAnimusManageView,
+  renderAnimusPlaceholderRoute
+} from './modules/animus/animus-views.js';
 import { sessionService } from './services/session-service.js';
 import { authGuard } from './services/auth-guard.js';
 import { uiPreferencesService } from './services/ui-preferences.service.js';
@@ -135,7 +142,111 @@ function bootstrapEchoApp() {
       divisionId: null,
       render: (outlet) => renderFoundationHome(outlet)
     },
-    ...DIVISIONS.map((div) => ({
+    // STAGE 02 — PHASE 05: ANIMUS Interface & Sub-Routes (UI Foundations Only)
+    {
+      path: '/animus',
+      title: 'ANIMUS — Organization Management',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) => renderAnimusDashboard(outlet)
+    },
+    {
+      path: '/animus/organizations',
+      title: 'My Organizations — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) => renderAnimusOrganizationsView(outlet)
+    },
+    {
+      path: '/animus/discover',
+      title: 'Discover Organizations — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) => renderAnimusDiscoverView(outlet)
+    },
+    {
+      path: '/animus/manage',
+      title: 'Organization Management Preview — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) => renderAnimusManageView(outlet)
+    },
+    {
+      path: '/animus/invitations',
+      title: 'Invitations — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) =>
+        renderAnimusPlaceholderRoute(outlet, {
+          route: '/animus/invitations',
+          title: 'Organization Invitations',
+          phase: 'Phase 07',
+          description: 'Manage incoming invitations, generate invite codes, and accept or reject organization invites.'
+        })
+    },
+    {
+      path: '/animus/activity',
+      title: 'Organization Activity — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) =>
+        renderAnimusPlaceholderRoute(outlet, {
+          route: '/animus/activity',
+          title: 'Organization Activity',
+          phase: 'Phase 06–07',
+          description: 'Chronological audit feed for organization updates, member changes, and role adjustments.',
+          includeActivity: true
+        })
+    },
+    {
+      path: '/animus/members',
+      title: 'Member Directory — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) =>
+        renderAnimusPlaceholderRoute(outlet, {
+          route: '/animus/members',
+          title: 'Member Directory',
+          phase: 'Phase 07',
+          description: 'Inspect organization rosters and enforce Owner, Administrator, Moderator, and Member RBAC roles.'
+        })
+    },
+    {
+      path: '/animus/create',
+      title: 'Create Organization — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) =>
+        renderAnimusPlaceholderRoute(outlet, {
+          route: '/animus/create',
+          title: 'Create Organization',
+          phase: 'Phase 06',
+          description: 'Create new ANIMUS organizations with custom descriptions, emblems, and Firestore integration.'
+        })
+    },
+    {
+      path: '/animus/settings',
+      title: 'ANIMUS Settings',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet) =>
+        renderAnimusPlaceholderRoute(outlet, {
+          route: '/animus/settings',
+          title: 'ANIMUS Settings',
+          phase: 'Phase 06',
+          description: 'Configure organization visibility, chat moderation defaults, and division preferences.'
+        })
+    },
+    ...DIVISIONS.filter((div) => div.id !== 'animus').map((div) => ({
       path: div.route,
       title: `${div.name} (${div.purpose})`,
       theme: div.theme,

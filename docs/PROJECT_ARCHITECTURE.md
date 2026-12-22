@@ -2,7 +2,7 @@
 
 **Project:** PROJECT ECHO (*Every Memory Leaves an Echo.*)  
 **Developer:** CONTZ104 | **Studio:** Starless Studio  
-**Current Phase:** PHASE 04 — GLOBAL NAVIGATION & USER PROFILE  
+**Current Phase:** PHASE 05 — ANIMUS INTERFACE (Stage 02)  
 **Live Deployment:** https://contz104.github.io/project-echo/
 
 ---

@@ -1,9 +1,9 @@
 # PROJECT ECHO — 20-Phase Development Roadmap
 
 **Developer:** CONTZ104 | **Studio:** Starless Studio  
-**Current Active Phase:** **PHASE 04 — GLOBAL NAVIGATION & USER PROFILE (Implemented — Awaiting Review & Approval)**  
-**Completed / Ready Phases:** **PHASE 01 (Completed)** · **PHASE 02 (Completed)** · **PHASE 03 (Code & Rules Implemented — Pending Manual `identity.rules` Publish & Live Firebase Auth Test)**  
-**Phases 05–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
+**Current Active Phase:** **STAGE 02 — PHASE 05: ANIMUS INTERFACE (Implemented — Awaiting Review & Approval)**  
+**Completed / Ready Phases:** **STAGE 01 (Phases 01–04 Completed; Phase 03 live Firebase test pending manual `identity.rules` publish)**  
+**Phases 06–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
 
 ---
 
@@ -27,7 +27,7 @@
 - **Dependencies:** Phase 02 approved; cross-project Auth strategy selected by CONTZ104 (**Option A — Pure-Firebase Federated Lazy Auth**).
 - **Completion Criteria:** End-to-end registration, login, persistence, logout, and verified Firestore Rules enforcement tested with real accounts.
 
-### PHASE 04: GLOBAL NAVIGATION & USER PROFILE *(IMPLEMENTED — AWAITING REVIEW & APPROVAL)*
+### PHASE 04: GLOBAL NAVIGATION & USER PROFILE *(COMPLETED)*
 - **Objective:** Provide user profile management, preferences, notification centre foundation, and access-control route guards.
 - **Main Deliverables:** User profile page, editable display name/preferences (explicit Save), Notification Centre drawer/view (`notifications` collection), division navigation guard helpers.
 - **Dependencies:** Phase 03 approved.
@@ -37,7 +37,7 @@
 
 ## STAGE 02 — ANIMUS (Organization Management)
 
-### PHASE 05: ANIMUS INTERFACE *(PENDING)*
+### PHASE 05: ANIMUS INTERFACE *(IMPLEMENTED — AWAITING REVIEW & APPROVAL)*
 - **Objective:** Build the ANIMUS futuristic white/grey/red organization UI.
 - **Main Deliverables:** ANIMUS dashboard, organization overview, paginated group directory, group profile layout.
 - **Dependencies:** Phase 04 approved.

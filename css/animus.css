@@ -1,0 +1,594 @@
+/* ==========================================================================
+   PROJECT ECHO — DIVISION 01: ANIMUS Interface Styles (Phase 05)
+   Original futuristic digital-memory architecture: White, Light Grey,
+   Animus Red (#D71920), High-Contrast Charcoal (#20242B).
+   ========================================================================== */
+
+.animus-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ---------- ANIMUS Division Header ---------- */
+
+.animus-topbar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.animus-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.animus-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid rgba(215, 25, 32, 0.28);
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.animus-mark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.animus-topbar-title {
+  font-family: var(--font-tech);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.animus-topbar-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.animus-topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.animus-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 12px 5px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+}
+
+.animus-user-chip-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.animus-user-chip-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-primary);
+}
+
+.animus-mobile-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-family: var(--font-tech);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+@media (min-width: 860px) {
+  .animus-mobile-nav-btn {
+    display: none;
+  }
+}
+
+/* ---------- ANIMUS Internal Workspace (Sidebar + Main Panel) ---------- */
+
+.animus-shell-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .animus-shell-grid {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+
+  .animus-shell-grid.is-sidebar-collapsed {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+}
+
+.animus-sidebar {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.animus-sidebar.is-mobile-open {
+  display: flex;
+}
+
+@media (min-width: 860px) {
+  .animus-sidebar {
+    display: flex;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+}
+
+.animus-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.animus-sidebar-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.animus-collapse-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.animus-collapse-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+@media (min-width: 860px) {
+  .animus-collapse-btn {
+    display: inline-flex;
+  }
+}
+
+.animus-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.animus-nav-group-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0 var(--space-2) 4px;
+}
+
+.animus-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 42px;
+  padding: 6px var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-tech);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.animus-nav-link:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.animus-nav-link.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  border-color: rgba(215, 25, 32, 0.22);
+  box-shadow: inset 3px 0 0 var(--accent-primary);
+}
+
+.animus-nav-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.animus-nav-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.animus-nav-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+/* Collapsed ANIMUS Sidebar Rail */
+.animus-shell-grid.is-sidebar-collapsed .animus-sidebar {
+  padding-inline: var(--space-2);
+}
+
+.animus-shell-grid.is-sidebar-collapsed .animus-sidebar-label,
+.animus-shell-grid.is-sidebar-collapsed .animus-nav-group-title,
+.animus-shell-grid.is-sidebar-collapsed .animus-nav-text,
+.animus-shell-grid.is-sidebar-collapsed .animus-nav-badge {
+  display: none;
+}
+
+.animus-shell-grid.is-sidebar-collapsed .animus-sidebar-head,
+.animus-shell-grid.is-sidebar-collapsed .animus-nav-link {
+  justify-content: center;
+}
+
+/* ---------- ANIMUS Content Panels & Geometric Framing ---------- */
+
+.animus-main-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.animus-welcome-panel {
+  position: relative;
+  padding: var(--space-6);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.animus-welcome-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 720px) {
+  .animus-welcome-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(200px, 0.7fr);
+  }
+}
+
+.animus-telemetry-box {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.animus-sync-bar {
+  height: 4px;
+  width: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.animus-sync-bar-fill {
+  height: 100%;
+  width: 42%;
+  background: var(--accent-primary);
+  animation: animus-scan 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes animus-scan {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(138%);
+  }
+}
+
+/* Overview Metric Cards */
+.animus-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (min-width: 1080px) {
+  .animus-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.animus-kpi-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.animus-kpi-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.animus-kpi-value {
+  font-family: var(--font-tech);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.animus-kpi-note {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Quick Actions Row */
+.animus-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 540px) {
+  .animus-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .animus-actions-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.animus-action-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.animus-action-tile:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.animus-action-title {
+  font-family: var(--font-tech);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.animus-action-desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Organization Card Component */
+.animus-org-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 720px) {
+  .animus-org-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.org-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast);
+}
+
+.org-card:hover {
+  border-color: var(--accent-primary);
+}
+
+.org-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.org-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  background: #20242b;
+  color: #ffffff;
+  font-family: var(--font-tech);
+  font-weight: 700;
+  font-size: var(--text-base);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.org-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Discovery Filter Bar */
+.animus-search-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 680px) {
+  .animus-search-bar {
+    grid-template-columns: minmax(0, 1.5fr) minmax(180px, 0.7fr);
+  }
+}
+
+/* Management Preview Tabs */
+.animus-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--space-3);
+}
+
+.animus-tab-btn {
+  min-height: 42px;
+  padding: 0.45rem var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-tech);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.animus-tab-btn.is-active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+/* Empty State Geometric Emblem */
+.animus-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+}
+
+.animus-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* Activity Tag Badges */
+.activity-type-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  margin-bottom: 3px;
+}

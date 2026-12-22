@@ -160,7 +160,7 @@ export function mountSidebar(container) {
       const links = container.querySelectorAll('.sidebar-nav-item');
       links.forEach((link) => {
         const route = link.getAttribute('data-route');
-        const isActive = route === activePath;
+        const isActive = route === activePath || (route && route !== '/' && activePath.startsWith(`${route}/`));
         link.classList.toggle('is-active', isActive);
         if (isActive) {
           link.setAttribute('aria-current', 'page');

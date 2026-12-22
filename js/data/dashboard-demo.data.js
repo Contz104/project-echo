@@ -101,7 +101,7 @@ export const DIVISION_CARD_PROFILES = Object.freeze({
   animus: {
     shortDesc: 'Organization and group management.',
     functionalDesc: 'Create organizations, assign hierarchical roles, issue invite codes, and host member-only group chat.',
-    statusLabel: 'Placeholder · Phases 05–08',
+    statusLabel: 'UI Active · Phase 05',
     plannedFeatures: [
       'Organization directory, search, profiles & settings',
       'Member management with Owner, Administrator, Moderator & Member roles',
@@ -176,6 +176,11 @@ export const PROJECT_DOCS_LIST = Object.freeze([
     title: '20-Phase Development Roadmap',
     file: 'docs/DEVELOPMENT_ROADMAP.md',
     desc: 'All 20 development phases with objectives, deliverables, dependencies & completion criteria.'
+  },
+  {
+    title: 'Phase 05 ANIMUS Interface Spec',
+    file: 'docs/PHASE_05_ANIMUS_INTERFACE.md',
+    desc: 'Futuristic ANIMUS layout, internal sidebar, dashboard, discovery & management previews.'
   },
   {
     title: 'Phase 04 Global Navigation & Profile',

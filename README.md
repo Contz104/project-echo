@@ -26,20 +26,20 @@
 
 ## Current Development Status
 
-- **Completed:** `PHASE 01 — PROJECT FOUNDATION` & `PHASE 02 — MAIN DASHBOARD`
-- **Code & Rules Implemented (Pending Manual `identity.rules` Publish & Live Auth Test):** `PHASE 03 — AUTHENTICATION & IDENTITY`
-- **Implemented (Awaiting Review & Approval):** `PHASE 04 — GLOBAL NAVIGATION & USER PROFILE`
-  - Persistent unified application shell (`index.html`, `css/layout.css`): Global Header, Collapsible Desktop/Tablet Sidebar, Breadcrumb Navigation, Main View Outlet & Footer
-  - Modular Global Notification Center (`js/services/notification-service.js`, `#/notifications`) prepared for all 5 divisions (sample feed, 0 Firestore polling)
-  - Upgraded 3-section User Profile Management (`#/profile`) with Edit/Save/Cancel & clear separation between Firebase fields and Local Browser UI Preferences (0 Firestore writes)
-  - Shared reusable theme-aware UI components (`js/components/ui-components.js`) & Settings placeholder (`#/settings`)
-- **Next Up:** `STAGE 02 — PHASE 05: ANIMUS INTERFACE` (awaiting developer approval)
+- **Completed:** `STAGE 01 — FOUNDATION` (`PHASE 01` Foundation · `PHASE 02` Main Dashboard · `PHASE 03` Auth & Identity *(pending manual `identity.rules` publish)* · `PHASE 04` Global Navigation & Profile)
+- **Implemented (Awaiting Review & Approval):** `STAGE 02 — PHASE 05: ANIMUS INTERFACE`
+  - Original futuristic white/grey/Animus-red interface (`#F5F6F8` / `#FFFFFF` / `#E5E7EB` / `#D71920` / `#20242B`)
+  - Modular ANIMUS layout, header, collapsible internal sidebar (OVERVIEW, ORGANIZATION, MANAGEMENT, ACCOUNT), dashboard, overview KPIs, quick actions, empty states & demo activity feed
+  - Interactive UI-only Organization Discovery preview (`#/animus/discover`) & 4-tab Organization Management preview (`#/animus/manage`)
+  - Seamless integration with Phase 03 Identity and Phase 04 Global Navigation & 3-level Breadcrumbs (0 Firestore calls)
+- **Next Up:** `PHASE 06 — GROUP CREATION & MANAGEMENT` (awaiting developer approval)
 
 ---
 
 ## Documentation
 
 - **[Project Architecture](./docs/PROJECT_ARCHITECTURE.md)** — Modular SPA design, documented folder structure, error handling & GitHub Pages deployment.
+- **[Phase 05 ANIMUS Interface Spec](./docs/PHASE_05_ANIMUS_INTERFACE.md)** — Futuristic ANIMUS layout, modular components, routes & Phase 06–08 integration points.
 - **[Phase 04 Global Navigation & User Profile Spec](./docs/PHASE_04_GLOBAL_NAVIGATION.md)** — Global shell, collapsible sidebar, breadcrumbs, notification center, upgraded profile & BM explanations.
 - **[Phase 03 Authentication & Identity Spec](./docs/PHASE_03_AUTHENTICATION.md)** — Modular auth services, route guards, manual rules publish guide (BM) & testing checklist.
 - **[Central Identity System Architecture](./docs/IDENTITY_SYSTEM.md)** — `users/{uid}` schema, atomic username uniqueness & Option A cross-project RM0 strategy.
