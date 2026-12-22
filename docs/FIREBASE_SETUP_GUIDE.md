@@ -604,64 +604,64 @@ Membantu anda mengenal pasti punca dan membaiki ralat Firebase yang paling kerap
 Tandakan `[x]` selepas anda menyiapkan setiap projek secara manual di Firebase Console.
 
 ### Projek 00 — ECHO IDENTITY (`js/firebase/configs/identity.config.js`)
-- [ ] Projek Firebase dicipta (`project-echo-identity-...`) tanpa Google Analytics
-- [ ] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
-- [ ] Aplikasi Web didaftarkan (tanpa Firebase Hosting)
-- [ ] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/identity.config.js`
-- [ ] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
-- [ ] `firestore-rules/identity.rules` disahkan & diterbitkan (*Published*)
-- [ ] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*)
-- [ ] Firebase Storage **TIDAK** diaktifkan
+- [x] Projek Firebase dicipta (`project-echo-identity`) tanpa Google Analytics
+- [x] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
+- [x] Aplikasi Web didaftarkan (`echo-identity-web`, tanpa Firebase Hosting)
+- [x] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/identity.config.js`
+- [x] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
+- [x] `firestore-rules/identity.rules` disahkan & diterbitkan (*Published*)
+- [x] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*) + domain `contz104.github.io` ditambah
+- [x] Firebase Storage **TIDAK** diaktifkan
 
 ### Projek 01 — ANIMUS (`js/firebase/configs/animus.config.js`)
-- [ ] Projek Firebase dicipta (`project-echo-animus-...`) tanpa Google Analytics
-- [ ] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
-- [ ] Aplikasi Web didaftarkan (tanpa Firebase Hosting)
-- [ ] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/animus.config.js`
-- [ ] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
-- [ ] `firestore-rules/animus.rules` disahkan & diterbitkan (*Published*)
-- [ ] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*)
-- [ ] Firebase Storage **TIDAK** diaktifkan
+- [x] Projek Firebase dicipta (`project-echo-animus`) tanpa Google Analytics
+- [x] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
+- [x] Aplikasi Web didaftarkan (`echo-animus-web`, tanpa Firebase Hosting)
+- [x] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/animus.config.js`
+- [x] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
+- [x] `firestore-rules/animus.rules` disahkan & diterbitkan (*Published*)
+- [x] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*) + domain `contz104.github.io` ditambah
+- [x] Firebase Storage **TIDAK** diaktifkan
 
 ### Projek 02 — THE BROTHERHOOD (`js/firebase/configs/brotherhood.config.js`)
-- [ ] Projek Firebase dicipta (`project-echo-brotherhood-...`) tanpa Google Analytics
-- [ ] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
-- [ ] Aplikasi Web didaftarkan (tanpa Firebase Hosting)
-- [ ] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/brotherhood.config.js`
-- [ ] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
-- [ ] `firestore-rules/brotherhood.rules` disahkan & diterbitkan (*Published*)
-- [ ] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*)
-- [ ] Firebase Storage **TIDAK** diaktifkan
+- [x] Projek Firebase dicipta (`project-echo-brotherhood`) tanpa Google Analytics
+- [x] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
+- [x] Aplikasi Web didaftarkan (`echo-brotherhood-web`, tanpa Firebase Hosting)
+- [x] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/brotherhood.config.js`
+- [x] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
+- [x] `firestore-rules/brotherhood.rules` disahkan & diterbitkan (*Published*)
+- [x] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*) + domain `contz104.github.io` ditambah
+- [x] Firebase Storage **TIDAK** diaktifkan
 
 ### Projek 03 — EAGLE VISION (`js/firebase/configs/eagle-vision.config.js`)
-- [ ] Projek Firebase dicipta (`project-echo-eaglevision-...`) tanpa Google Analytics
-- [ ] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
-- [ ] Aplikasi Web didaftarkan (tanpa Firebase Hosting)
-- [ ] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/eagle-vision.config.js`
-- [ ] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
-- [ ] `firestore-rules/eagle-vision.rules` disahkan & diterbitkan (*Published*)
-- [ ] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*)
-- [ ] Firebase Storage **TIDAK** diaktifkan
+- [x] Projek Firebase dicipta (`project-echo-eagle-vision`) tanpa Google Analytics
+- [x] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
+- [x] Aplikasi Web didaftarkan (`echo-eagle-vision-web`, tanpa Firebase Hosting)
+- [x] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/eagle-vision.config.js`
+- [x] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
+- [x] `firestore-rules/eagle-vision.rules` disahkan & diterbitkan (*Published*)
+- [x] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*) + domain `contz104.github.io` ditambah
+- [x] Firebase Storage **TIDAK** diaktifkan
 
 ### Projek 04 — INITIATES (`js/firebase/configs/initiates.config.js`)
-- [ ] Projek Firebase dicipta (`project-echo-initiates-...`) tanpa Google Analytics
-- [ ] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
-- [ ] Aplikasi Web didaftarkan (tanpa Firebase Hosting)
-- [ ] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/initiates.config.js`
-- [ ] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
-- [ ] `firestore-rules/initiates.rules` disahkan & diterbitkan (*Published*)
-- [ ] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*)
-- [ ] Firebase Storage **TIDAK** diaktifkan
+- [x] Projek Firebase dicipta (`project-echo-initiates`) tanpa Google Analytics
+- [x] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
+- [x] Aplikasi Web didaftarkan (`echo-initiates-web`, tanpa Firebase Hosting)
+- [x] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/initiates.config.js`
+- [x] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
+- [x] `firestore-rules/initiates.rules` disahkan & diterbitkan (*Published*)
+- [x] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*) + domain `contz104.github.io` ditambah
+- [x] Firebase Storage **TIDAK** diaktifkan
 
 ### Projek 05 — ABSTERGO (`js/firebase/configs/abstergo.config.js`)
-- [ ] Projek Firebase dicipta (`project-echo-abstergo-...`) tanpa Google Analytics
-- [ ] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
-- [ ] Aplikasi Web didaftarkan (tanpa Firebase Hosting)
-- [ ] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/abstergo.config.js`
-- [ ] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
-- [ ] `firestore-rules/abstergo.rules` disahkan & diterbitkan (*Published*)
-- [ ] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*)
-- [ ] Firebase Storage **TIDAK** diaktifkan
+- [x] Projek Firebase dicipta (`project-echo-abstergo`) tanpa Google Analytics
+- [x] Disahkan berada pada **Spark Plan (RM0)** — tiada billing
+- [x] Aplikasi Web didaftarkan (`echo-abstergo-web`, tanpa Firebase Hosting)
+- [x] 5 nilai `firebaseConfig` disalin ke `js/firebase/configs/abstergo.config.js`
+- [x] Cloud Firestore dicipta di lokasi `asia-southeast1` dalam **Production mode**
+- [x] `firestore-rules/abstergo.rules` disahkan & diterbitkan (*Published*)
+- [x] Firebase Authentication (**Email/Password**) diaktifkan (*Enabled*) + domain `contz104.github.io` ditambah
+- [x] Firebase Storage **TIDAK** diaktifkan
 
 ---
 

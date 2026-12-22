@@ -14,10 +14,10 @@ export const INITIATES_FIREBASE_CONFIG = Object.freeze({
   plan: 'Spark (RM0)',
   storageDisabled: true,
   firebaseConfig: {
-    apiKey: 'REPLACE_WITH_INITIATES_API_KEY',
-    authDomain: 'REPLACE_WITH_INITIATES_PROJECT_ID.firebaseapp.com',
-    projectId: 'REPLACE_WITH_INITIATES_PROJECT_ID',
-    messagingSenderId: 'REPLACE_WITH_INITIATES_SENDER_ID',
-    appId: 'REPLACE_WITH_INITIATES_APP_ID'
+    apiKey: 'AIzaSyDXDG0euwE_zZ2C8rJry9_3k_IyXEiOQwc',
+    authDomain: 'project-echo-initiates.firebaseapp.com',
+    projectId: 'project-echo-initiates',
+    messagingSenderId: '1081254091897',
+    appId: '1:1081254091897:web:bcdabe7fda30b75ae148a8'
   }
 });

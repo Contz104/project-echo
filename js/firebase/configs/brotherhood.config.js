@@ -14,10 +14,10 @@ export const BROTHERHOOD_FIREBASE_CONFIG = Object.freeze({
   plan: 'Spark (RM0)',
   storageDisabled: true,
   firebaseConfig: {
-    apiKey: 'REPLACE_WITH_BROTHERHOOD_API_KEY',
-    authDomain: 'REPLACE_WITH_BROTHERHOOD_PROJECT_ID.firebaseapp.com',
-    projectId: 'REPLACE_WITH_BROTHERHOOD_PROJECT_ID',
-    messagingSenderId: 'REPLACE_WITH_BROTHERHOOD_SENDER_ID',
-    appId: 'REPLACE_WITH_BROTHERHOOD_APP_ID'
+    apiKey: 'AIzaSyCsX37rDN6lN_6_vx_lyvcxFccWAY_Xh-c',
+    authDomain: 'project-echo-brotherhood.firebaseapp.com',
+    projectId: 'project-echo-brotherhood',
+    messagingSenderId: '363036008894',
+    appId: '1:363036008894:web:da873b7a7ee74754c119ef'
   }
 });

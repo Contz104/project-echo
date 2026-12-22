@@ -15,10 +15,10 @@ export const IDENTITY_FIREBASE_CONFIG = Object.freeze({
   plan: 'Spark (RM0)',
   storageDisabled: true,
   firebaseConfig: {
-    apiKey: 'REPLACE_WITH_IDENTITY_API_KEY',
-    authDomain: 'REPLACE_WITH_IDENTITY_PROJECT_ID.firebaseapp.com',
-    projectId: 'REPLACE_WITH_IDENTITY_PROJECT_ID',
-    messagingSenderId: 'REPLACE_WITH_IDENTITY_SENDER_ID',
-    appId: 'REPLACE_WITH_IDENTITY_APP_ID'
+    apiKey: 'AIzaSyDjdQbzaxrv5Nxg6mVYG1AiA10lgx-HRRg',
+    authDomain: 'project-echo-identity.firebaseapp.com',
+    projectId: 'project-echo-identity',
+    messagingSenderId: '358931945909',
+    appId: '1:358931945909:web:db52d1d8f117b8590161fc'
   }
 });

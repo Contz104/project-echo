@@ -4,6 +4,7 @@
 
 **Developer:** CONTZ104  
 **Studio:** Starless Studio  
+**Live Website (GitHub Pages):** https://contz104.github.io/project-echo/  
 **Project Type:** Fan-Made Interactive Web Platform (Non-Commercial)  
 **Tech Stack:** HTML5 · CSS3 · Vanilla JavaScript (ES Modules) · Hash SPA Router · Firebase Spark Plan (RM0) · GitHub Pages
 

@@ -14,10 +14,10 @@ export const ABSTERGO_FIREBASE_CONFIG = Object.freeze({
   plan: 'Spark (RM0)',
   storageDisabled: true,
   firebaseConfig: {
-    apiKey: 'REPLACE_WITH_ABSTERGO_API_KEY',
-    authDomain: 'REPLACE_WITH_ABSTERGO_PROJECT_ID.firebaseapp.com',
-    projectId: 'REPLACE_WITH_ABSTERGO_PROJECT_ID',
-    messagingSenderId: 'REPLACE_WITH_ABSTERGO_SENDER_ID',
-    appId: 'REPLACE_WITH_ABSTERGO_APP_ID'
+    apiKey: 'AIzaSyBkROvgYwB0crAr0rpNsMm_yi9DqJneaT4',
+    authDomain: 'project-echo-abstergo.firebaseapp.com',
+    projectId: 'project-echo-abstergo',
+    messagingSenderId: '242749834377',
+    appId: '1:242749834377:web:b69f8a573db2245aceb258'
   }
 });

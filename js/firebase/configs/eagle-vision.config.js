@@ -14,10 +14,10 @@ export const EAGLE_VISION_FIREBASE_CONFIG = Object.freeze({
   plan: 'Spark (RM0)',
   storageDisabled: true,
   firebaseConfig: {
-    apiKey: 'REPLACE_WITH_EAGLE_VISION_API_KEY',
-    authDomain: 'REPLACE_WITH_EAGLE_VISION_PROJECT_ID.firebaseapp.com',
-    projectId: 'REPLACE_WITH_EAGLE_VISION_PROJECT_ID',
-    messagingSenderId: 'REPLACE_WITH_EAGLE_VISION_SENDER_ID',
-    appId: 'REPLACE_WITH_EAGLE_VISION_APP_ID'
+    apiKey: 'AIzaSyAJdJDToq0aLLYnAslK_790teQJnvezUGo',
+    authDomain: 'project-echo-eagle-vision.firebaseapp.com',
+    projectId: 'project-echo-eagle-vision',
+    messagingSenderId: '659596115871',
+    appId: '1:659596115871:web:737c8faae6567432d207aa'
   }
 });

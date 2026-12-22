@@ -14,10 +14,10 @@ export const ANIMUS_FIREBASE_CONFIG = Object.freeze({
   plan: 'Spark (RM0)',
   storageDisabled: true,
   firebaseConfig: {
-    apiKey: 'REPLACE_WITH_ANIMUS_API_KEY',
-    authDomain: 'REPLACE_WITH_ANIMUS_PROJECT_ID.firebaseapp.com',
-    projectId: 'REPLACE_WITH_ANIMUS_PROJECT_ID',
-    messagingSenderId: 'REPLACE_WITH_ANIMUS_SENDER_ID',
-    appId: 'REPLACE_WITH_ANIMUS_APP_ID'
+    apiKey: 'AIzaSyAeUcpi5JKZ1uJgmBjQa6lUftDhkrImz08',
+    authDomain: 'project-echo-animus.firebaseapp.com',
+    projectId: 'project-echo-animus',
+    messagingSenderId: '344291844063',
+    appId: '1:344291844063:web:caa48b9376fc2997aeae6a'
   }
 });
