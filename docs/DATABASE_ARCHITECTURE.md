@@ -75,8 +75,8 @@ Firebase projects are **strictly isolated security boundaries**:
 - Firestore Security Rules in Project B **cannot** run `get()` or `exists()` against documents in Project A.
 - Using Firebase Cloud Functions to mint cross-project Custom Tokens requires upgrading to the **Blaze (paid)** plan, which violates PROJECT ECHO's **RM0** rule.
 
-### Safe RM0 Cross-Project Identity Strategies (Selected Before Phase 03)
-1. **Option A — Pure-Firebase Federated Lazy Auth (Zero Extra Services, 100% Spark):**
+### Safe RM0 Cross-Project Identity Strategies (**Option A Selected for Phase 03**)
+1. **Option A — Pure-Firebase Federated Lazy Auth (SELECTED BY CONTZ104 — Zero Extra Services, 100% Spark):**
    - Email/Password Auth is enabled across all 6 Spark projects.
    - Users register and verify their email on `project-echo-identity`.
    - When entering a division, PROJECT ECHO lazily signs the user into that division's isolated Auth instance.

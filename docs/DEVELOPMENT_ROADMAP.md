@@ -1,20 +1,21 @@
 # PROJECT ECHO — 20-Phase Development Roadmap
 
 **Developer:** CONTZ104 | **Studio:** Starless Studio  
-**Current Active Phase:** **PHASE 01 — PROJECT FOUNDATION**  
-**All Phases 02–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
+**Current Active Phase:** **PHASE 02 — MAIN DASHBOARD (In Progress)**  
+**Completed Phases:** **PHASE 01 — PROJECT FOUNDATION (Completed)**  
+**Phases 03–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
 
 ---
 
 ## STAGE 01 — FOUNDATION
 
-### PHASE 01: PROJECT FOUNDATION *(ACTIVE — CURRENT PHASE)*
+### PHASE 01: PROJECT FOUNDATION *(COMPLETED)*
 - **Objective:** Establish a clean, modular, GitHub Pages-ready SPA foundation, five independent division themes, isolated Firebase architecture, Zero-Waste guardrails, and comprehensive beginner-friendly documentation.
 - **Main Deliverables:** `index.html`, modular CSS + 6 themes, hash SPA router, core JS modules (`store`, `cache`, `quota-tracker`, `ui-feedback`), 6 independent Firebase config/service/model layers, 6 deny-by-default `.rules` templates, `docs/*` (including 20-step Bahasa Melayu `FIREBASE_SETUP_GUIDE.md`), `tests/`.
 - **Dependencies:** None.
 - **Completion Criteria:** App loads cleanly with and without Firebase credentials, all 5 division themes switch independently, zero console/syntax errors, zero Firebase Storage or paid dependencies, all docs verified.
 
-### PHASE 02: MAIN DASHBOARD *(PENDING)*
+### PHASE 02: MAIN DASHBOARD *(IN PROGRESS)*
 - **Objective:** Build the main PROJECT ECHO landing dashboard uniting all five divisions.
 - **Main Deliverables:** Main landing page, interactive five division cards, global navigation bar enhancements, user dashboard foundation, platform system overview, responsive desktop/Android dashboard layout.
 - **Dependencies:** Phase 01 approved.
@@ -23,7 +24,7 @@
 ### PHASE 03: AUTHENTICATION & IDENTITY *(PENDING)*
 - **Objective:** Implement central user registration, login, logout, and cross-project RM0 identity synchronization.
 - **Main Deliverables:** Registration/Login/Logout views, verified email workflow, central `users` identity profile in `project-echo-identity`, chosen RM0 cross-project Auth strategy (Option A or Option B), hardened `identity.rules`.
-- **Dependencies:** Phase 02 approved; cross-project Auth option selected by CONTZ104.
+- **Dependencies:** Phase 02 approved; cross-project Auth strategy selected by CONTZ104 (**Option A — Pure-Firebase Federated Lazy Auth**).
 - **Completion Criteria:** End-to-end registration, login, persistence, logout, and verified Firestore Rules enforcement tested with real accounts.
 
 ### PHASE 04: GLOBAL NAVIGATION & USER PROFILE *(PENDING)*

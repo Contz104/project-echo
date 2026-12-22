@@ -14,7 +14,7 @@ const VALID_THEMES = new Set([
 ]);
 
 const THEME_COLORS = Object.freeze({
-  'echo-core': '#0d0f12',
+  'echo-core': '#0B0B0B',
   'animus': '#ffffff',
   'brotherhood': '#09090b',
   'eagle-vision': '#121518',

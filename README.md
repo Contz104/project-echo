@@ -32,14 +32,20 @@
   - Responsive global design system + 6 distinct visual theme foundations (`css/themes/`)
   - Isolated 6-project Firebase configuration slots, registry, Zero-Waste base service, and data models
   - Deny-by-default Firestore Security Rules baseline templates (`firestore-rules/`)
-  - Mandatory beginner-friendly Bahasa Melayu Firebase Setup Guide (`docs/FIREBASE_SETUP_GUIDE.md`)
-- **Next Up:** `PHASE 02 — MAIN DASHBOARD` (awaiting developer approval)
+  - Mandatory beginner-friendly 20-step Bahasa Melayu Firebase Setup Guide (`docs/FIREBASE_SETUP_GUIDE.md`)
+- **In Progress:** `PHASE 02 — MAIN DASHBOARD`
+  - Sophisticated dark & muted gold Main Dashboard (`#0B0B0B` / `#C9A227` / `#9B1C31`)
+  - Five individually styled division preview cards navigating to polished themed placeholder routes
+  - Responsive global header with interactive Demo Notification Panel and Demo User Profile menu (`CONTZ104`)
+  - Project configuration System Overview, Development Activity examples, Quick Navigation shortcuts & Documentation Hub (`#/docs`)
+- **Next Up:** `PHASE 03 — AUTHENTICATION & IDENTITY` (Option A: Pure-Firebase Federated Lazy Auth — awaiting developer approval)
 
 ---
 
 ## Documentation
 
 - **[Project Architecture](./docs/PROJECT_ARCHITECTURE.md)** — Modular SPA design, documented folder structure, error handling & GitHub Pages deployment.
+- **[Phase 02 Main Dashboard Spec](./docs/PHASE_02_DASHBOARD.md)** — Main dashboard structure, components, demo controls & responsive behavior.
 - **[20-Phase Development Roadmap](./docs/DEVELOPMENT_ROADMAP.md)** — Complete roadmap with objectives, deliverables, dependencies & completion criteria.
 - **[Panduan Persediaan Firebase (Bahasa Melayu Malaysia)](./docs/FIREBASE_SETUP_GUIDE.md)** — Complete 20-step beginner guide & checklists for setting up all 6 Spark Plan Firebase projects.
 - **[Firebase Resource Optimization (Zero-Waste)](./docs/FIREBASE_RESOURCE_OPTIMIZATION.md)** — Strict strategies & honest limits for Reads, Writes, Deletes, Egress & No-Storage policy.

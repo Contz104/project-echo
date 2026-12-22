@@ -1,13 +1,13 @@
 /**
- * PROJECT ECHO — Phase 01 Division Route & Theme Verification Shell
+ * PROJECT ECHO — Phase 02 Division Placeholder View
  *
- * Clearly communicates that division features belong to Phases 05–17 while
- * verifying that each division loads its own distinct visual identity,
- * isolated Firebase config slot, and planned Firestore collection boundaries.
+ * Displays each division's own independent Phase 01 visual theme, identity,
+ * current development status, and planned feature roadmap without implementing
+ * future phase features or initiating Firebase connections.
  */
 
-import { getDivisionById } from '../core/divisions.js';
-import { getProjectConfigStatus } from '../firebase/firebase-registry.js';
+import { DIVISIONS, getDivisionById } from '../core/divisions.js';
+import { DIVISION_CARD_PROFILES, DIVISION_ICONS } from '../data/dashboard-demo.data.js';
 import { escapeHtml } from '../core/ui-feedback.js';
 
 export function renderDivisionStub(outlet, divisionId) {
@@ -17,71 +17,96 @@ export function renderDivisionStub(outlet, divisionId) {
     return;
   }
 
-  const fbStatus = getProjectConfigStatus(division.firebaseProjectKey);
+  const profile = DIVISION_CARD_PROFILES[division.id];
+  const iconSvg = DIVISION_ICONS[division.id] || '';
+  const otherDivisions = DIVISIONS.filter((d) => d.id !== division.id);
 
   outlet.innerHTML = `
     <div class="echo-container">
       <section class="page-hero">
-        <span class="eyebrow">${escapeHtml(division.code)} &middot; THEME FOUNDATION ACTIVE</span>
-        <h1 class="hero-title">${escapeHtml(division.name)}</h1>
+        <div class="division-hero-row">
+          <span class="division-hero-icon">${iconSvg}</span>
+          <div>
+            <span class="eyebrow">${escapeHtml(division.code)} &middot; INDEPENDENT VISUAL THEME ACTIVE</span>
+            <h1 class="hero-title">${escapeHtml(division.name)}</h1>
+          </div>
+        </div>
         <p class="hero-lead">
-          <strong>${escapeHtml(division.purpose)}</strong> &mdash; ${escapeHtml(division.summary)}
+          <strong>${escapeHtml(profile.shortDesc)}</strong> ${escapeHtml(profile.functionalDesc)}
         </p>
         <div class="btn-group">
-          <a class="btn btn-primary" href="#/">Back to Foundation Hub</a>
+          <a class="btn btn-primary" href="#/">&larr; Return to Main Dashboard</a>
+          <a class="btn btn-secondary" href="#/docs">View Roadmap &amp; Docs</a>
         </div>
       </section>
 
       <div class="grid grid-2">
         <article class="card">
           <div class="card-header">
-            <h2 class="card-title">Visual Identity Foundation</h2>
-            <span class="badge badge-accent">data-theme="${escapeHtml(division.theme)}"</span>
+            <h2 class="card-title">Division Status &amp; Identity</h2>
+            <span class="badge badge-accent">${escapeHtml(profile.statusLabel)}</span>
           </div>
-          <p class="card-body">${escapeHtml(division.visualIdentity)}</p>
+          <p class="card-body">
+            This screen is an intentional Phase 02 division placeholder. No division database
+            queries or live Firebase requests are executed here yet.
+          </p>
           <div class="spec-list">
             <div class="spec-row">
-              <span class="spec-key">Route Path</span>
+              <span class="spec-key">Visual Theme</span>
+              <span class="spec-val">${escapeHtml(division.visualIdentity)}</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Active Theme Token</span>
+              <span class="spec-val">data-theme="${escapeHtml(division.theme)}"</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Hash Route</span>
               <span class="spec-val">#${escapeHtml(division.route)}</span>
             </div>
             <div class="spec-row">
-              <span class="spec-key">Target Implementation</span>
+              <span class="spec-key">Scheduled Build</span>
               <span class="spec-val">${escapeHtml(division.targetPhases)}</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">Current Status</span>
-              <span class="spec-val">Phase 01 Theme &amp; Route Shell Only</span>
             </div>
           </div>
         </article>
 
         <article class="card">
           <div class="card-header">
-            <h2 class="card-title">Isolated Firebase Database</h2>
-            <span class="badge ${fbStatus.configured ? 'badge-success' : 'badge-warning'}">
-              ${fbStatus.configured ? 'Configured' : 'Awaiting Manual Setup'}
-            </span>
+            <h2 class="card-title">Planned Capabilities</h2>
+            <span class="badge">Pending Future Phases</span>
           </div>
           <p class="card-body">
-            This division connects exclusively to its own independent Firebase project
-            (<span class="mono">js/firebase/configs/${escapeHtml(division.firebaseProjectKey)}.config.js</span>).
+            Dedicated independent database collections (<span class="mono">${escapeHtml(division.collections.join(', '))}</span>)
+            will power the following capabilities:
           </p>
-          <div class="spec-list">
-            <div class="spec-row">
-              <span class="spec-key">Allowed Collections</span>
-              <span class="spec-val">${escapeHtml(division.collections.join(', '))}</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">Firebase Storage</span>
-              <span class="spec-val">Disabled (RM0 Zero-Waste Policy)</span>
-            </div>
-            <div class="spec-row">
-              <span class="spec-key">Security Rules File</span>
-              <span class="spec-val">firestore-rules/${escapeHtml(division.firebaseProjectKey)}.rules</span>
-            </div>
-          </div>
+          <ul class="feature-roadmap-list">
+            ${profile.plannedFeatures.map((feat) => `<li>${escapeHtml(feat)}</li>`).join('')}
+          </ul>
         </article>
       </div>
+
+      <section class="mt-8" aria-labelledby="switch-division-heading">
+        <div class="section-header">
+          <h2 id="switch-division-heading" class="section-title">Explore Other Divisions</h2>
+          <span class="section-meta">Verify independent theme switching across all 5 divisions</span>
+        </div>
+        <div class="quick-nav-grid">
+          <a class="quick-nav-link" href="#/">
+            <span>&larr; Main Dashboard</span>
+            <span class="badge">Hub</span>
+          </a>
+          ${otherDivisions
+            .map(
+              (other) => `
+              <a class="quick-nav-link" href="#${escapeHtml(other.route)}">
+                <span>${escapeHtml(other.name)}</span>
+                <span class="badge">${escapeHtml(other.code)}</span>
+              </a>
+            `
+            )
+            .join('')}
+        </div>
+      </section>
     </div>
   `;
 }

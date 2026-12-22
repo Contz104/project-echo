@@ -1,29 +1,34 @@
 /* ==========================================================================
-   PROJECT ECHO — Core Hub Theme (Default)
-   Visual Identity: Obsidian Slate, Crisp Alabaster, Crimson Resonance
+   PROJECT ECHO — Core Hub & Main Dashboard Theme (Phase 02 Updated Palette)
+   Visual Identity: Obsidian Black (#0B0B0B), Muted Gold (#C9A227), Sparingly Applied Crimson (#9B1C31)
+   NOTE: Independent division themes (animus, brotherhood, eagle-vision, initiates, abstergo)
+   remain completely untouched and apply automatically when entering each division.
    ========================================================================== */
 
 :root[data-theme="echo-core"] {
   --font-display: var(--font-tech);
 
-  --bg-canvas: #0d0f12;
-  --bg-header: rgba(15, 18, 24, 0.92);
-  --bg-surface: #151921;
-  --bg-surface-hover: #1d232e;
-  --bg-elevated: #1c222d;
-  --bg-pattern: radial-gradient(circle at 18% 12%, rgba(225, 29, 72, 0.08), transparent 45%);
+  --bg-canvas: #0b0b0b;
+  --bg-secondary: #151515;
+  --bg-header: rgba(11, 11, 11, 0.94);
+  --bg-surface: #1b1b1b;
+  --bg-surface-hover: #242424;
+  --bg-elevated: #151515;
+  --bg-pattern:
+    radial-gradient(circle at 82% 8%, rgba(201, 162, 39, 0.08), transparent 44%),
+    radial-gradient(circle at 12% 24%, rgba(155, 28, 49, 0.06), transparent 42%);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #f5f5f5;
+  --text-secondary: #c9c9c9;
+  --text-muted: #a0a0a0;
 
-  --accent-primary: #e11d48;
-  --accent-secondary: #f43f5e;
-  --accent-soft: rgba(225, 29, 72, 0.14);
-  --accent-contrast: #ffffff;
+  --accent-primary: #c9a227;
+  --accent-secondary: #9b1c31;
+  --accent-soft: rgba(201, 162, 39, 0.14);
+  --accent-contrast: #0b0b0b;
 
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.34);
+  --border-subtle: rgba(201, 162, 39, 0.18);
+  --border-strong: rgba(201, 162, 39, 0.42);
 
-  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
 }

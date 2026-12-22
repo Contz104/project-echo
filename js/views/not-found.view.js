@@ -14,7 +14,7 @@ export function renderNotFound(outlet, { path }) {
           The requested route <span class="mono">#${escapeHtml(path)}</span> does not exist in PROJECT ECHO.
         </p>
         <div class="btn-group">
-          <a class="btn btn-primary" href="#/">Return to Foundation Hub</a>
+          <a class="btn btn-primary" href="#/">Return to Main Dashboard</a>
         </div>
       </div>
     </div>
