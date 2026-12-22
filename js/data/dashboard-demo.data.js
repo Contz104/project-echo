@@ -178,6 +178,11 @@ export const PROJECT_DOCS_LIST = Object.freeze([
     desc: 'All 20 development phases with objectives, deliverables, dependencies & completion criteria.'
   },
   {
+    title: 'Phase 04 Global Navigation & Profile',
+    file: 'docs/PHASE_04_GLOBAL_NAVIGATION.md',
+    desc: 'Persistent app shell, collapsible sidebar, breadcrumbs, Notification Center & shared UI components.'
+  },
+  {
     title: 'Phase 03 Authentication & Identity',
     file: 'docs/PHASE_03_AUTHENTICATION.md',
     desc: 'Modular auth services, login/register/profile flows, route guards & manual rules guide.'

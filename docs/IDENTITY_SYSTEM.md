@@ -31,7 +31,8 @@ Every authenticated PROJECT ECHO user has one canonical profile document keyed s
 ### Field Mutability & Security Boundaries
 - **Immutable / Protected Fields (Blocked from client edits in `identity.rules`):** `uid`, `username`, `email`, `accountStatus`, `createdAt`.
 - **Forbidden Client Fields (Explicitly denied in `identity.rules`):** `role`, `roles`, `isAdmin`, `admin`, `permissions`. Ordinary users can never grant themselves administrative rights.
-- **Permitted User-Editable Fields:** `displayName`, `avatarURL` (strict `https://` URL <= 300 chars or blank — zero Firebase Storage / zero base64), `preferences`, `updatedAt`, `lastLoginAt`.
+- **Permitted User-Editable Fields (Stored in Firebase `users/{uid}`):** `displayName`, `avatarURL` (strict `https://` URL <= 300 chars or blank — zero Firebase Storage / zero base64), `preferences`, `updatedAt`, `lastLoginAt`.
+- **Browser-Local UI Preferences (`js/services/ui-preferences.service.js`, 0 Firestore Writes):** Sidebar collapse state, compact layout spacing, and division theme auto-switch preference are stored strictly locally in browser storage (`project_echo_ui_prefs_v1`) and NEVER store authentication tokens, roles, or passwords.
 
 ---
 

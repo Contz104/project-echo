@@ -27,19 +27,20 @@
 ## Current Development Status
 
 - **Completed:** `PHASE 01 — PROJECT FOUNDATION` & `PHASE 02 — MAIN DASHBOARD`
-  - Modular SPA architecture, Hash Router, 6 independent themes, dark obsidian & gold Main Dashboard, 5 distinctive division cards, Demo Notification Panel & Documentation Hub (`#/docs`).
-- **In Progress:** `PHASE 03 — AUTHENTICATION & IDENTITY` *(Code & Firestore Rules implemented; pending manual `identity.rules` publish & live Firebase Auth verification)*
-  - Modular Auth, Identity, Session Observer & Route Guard services (`js/services/`)
-  - Login (`#/login`), Registration (`#/register`), Forgot Password (`#/forgot-password`) & Protected User Profile (`#/profile`)
-  - Atomic username reservation (`usernames/{username}`) + strict `firestore-rules/identity.rules`
-  - Option A (Pure-Firebase Federated Lazy Auth) selected for cross-project RM0 identity
-- **Next Up:** `PHASE 04 — GLOBAL NAVIGATION & USER PROFILE` (awaiting Phase 03 live verification & developer approval)
+- **Code & Rules Implemented (Pending Manual `identity.rules` Publish & Live Auth Test):** `PHASE 03 — AUTHENTICATION & IDENTITY`
+- **Implemented (Awaiting Review & Approval):** `PHASE 04 — GLOBAL NAVIGATION & USER PROFILE`
+  - Persistent unified application shell (`index.html`, `css/layout.css`): Global Header, Collapsible Desktop/Tablet Sidebar, Breadcrumb Navigation, Main View Outlet & Footer
+  - Modular Global Notification Center (`js/services/notification-service.js`, `#/notifications`) prepared for all 5 divisions (sample feed, 0 Firestore polling)
+  - Upgraded 3-section User Profile Management (`#/profile`) with Edit/Save/Cancel & clear separation between Firebase fields and Local Browser UI Preferences (0 Firestore writes)
+  - Shared reusable theme-aware UI components (`js/components/ui-components.js`) & Settings placeholder (`#/settings`)
+- **Next Up:** `STAGE 02 — PHASE 05: ANIMUS INTERFACE` (awaiting developer approval)
 
 ---
 
 ## Documentation
 
 - **[Project Architecture](./docs/PROJECT_ARCHITECTURE.md)** — Modular SPA design, documented folder structure, error handling & GitHub Pages deployment.
+- **[Phase 04 Global Navigation & User Profile Spec](./docs/PHASE_04_GLOBAL_NAVIGATION.md)** — Global shell, collapsible sidebar, breadcrumbs, notification center, upgraded profile & BM explanations.
 - **[Phase 03 Authentication & Identity Spec](./docs/PHASE_03_AUTHENTICATION.md)** — Modular auth services, route guards, manual rules publish guide (BM) & testing checklist.
 - **[Central Identity System Architecture](./docs/IDENTITY_SYSTEM.md)** — `users/{uid}` schema, atomic username uniqueness & Option A cross-project RM0 strategy.
 - **[Phase 02 Main Dashboard Spec](./docs/PHASE_02_DASHBOARD.md)** — Main dashboard structure, components, demo controls & responsive behavior.

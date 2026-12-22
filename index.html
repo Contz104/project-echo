@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./css/reset.css" />
   <link rel="stylesheet" href="./css/variables.css" />
   <link rel="stylesheet" href="./css/global.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/dashboard.css" />
   <link rel="stylesheet" href="./css/auth.css" />
 
@@ -34,22 +35,31 @@
   <a class="skip-link" href="#app-main">Skip to main content</a>
 
   <div class="echo-shell" id="echo-shell">
-    <!-- Persistent Global Header (mounted by js/components/navbar.js) -->
+    <!-- Persistent Global Header (mounted once by js/components/navbar.js) -->
     <header id="app-header" class="echo-header" role="banner"></header>
 
-    <!-- Dynamic SPA View Container (mounted by js/core/router.js) -->
-    <main id="app-main" class="echo-main" role="main" tabindex="-1" aria-live="polite">
-      <div class="echo-container">
-        <div class="state-card state-loading" role="status">
-          <div class="spinner" aria-hidden="true"></div>
-          <p class="state-title">Synchronizing PROJECT ECHO...</p>
-          <p class="state-desc">Initializing modular SPA core and division theme engine.</p>
-        </div>
-      </div>
-    </main>
+    <!-- Persistent Unified Application Workspace (Sidebar + Breadcrumbs + Dynamic Main View) -->
+    <div class="echo-workspace" id="echo-workspace">
+      <aside id="app-sidebar" class="echo-sidebar" aria-label="Workspace sidebar navigation"></aside>
 
-    <!-- Persistent Fan Disclaimer & Studio Footer (mounted by js/components/footer.js) -->
-    <footer id="app-footer" class="echo-footer" role="contentinfo"></footer>
+      <div class="echo-content-column">
+        <nav id="app-breadcrumb" class="echo-breadcrumb-bar" aria-label="Breadcrumb"></nav>
+
+        <!-- Dynamic SPA View Container (mounted by js/core/router.js) -->
+        <main id="app-main" class="echo-main" role="main" tabindex="-1" aria-live="polite">
+          <div class="echo-container">
+            <div class="state-card state-loading" role="status">
+              <div class="spinner" aria-hidden="true"></div>
+              <p class="state-title">Synchronizing PROJECT ECHO...</p>
+              <p class="state-desc">Initializing modular SPA core and division theme engine.</p>
+            </div>
+          </div>
+        </main>
+
+        <!-- Persistent Fan Disclaimer & Studio Footer (mounted once by js/components/footer.js) -->
+        <footer id="app-footer" class="echo-footer" role="contentinfo"></footer>
+      </div>
+    </div>
   </div>
 
   <!-- Global Accessible Toast & Confirmation Dialog Layer -->

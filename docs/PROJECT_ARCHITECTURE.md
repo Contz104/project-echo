@@ -2,14 +2,14 @@
 
 **Project:** PROJECT ECHO (*Every Memory Leaves an Echo.*)  
 **Developer:** CONTZ104 | **Studio:** Starless Studio  
-**Current Phase:** PHASE 01 — PROJECT FOUNDATION  
+**Current Phase:** PHASE 04 — GLOBAL NAVIGATION & USER PROFILE  
 **Live Deployment:** https://contz104.github.io/project-echo/
 
 ---
 
 ## 1. High-Level Architectural Design
 
-PROJECT ECHO is built as **one Single-Page Application (SPA)** that unifies five distinct divisions under one consistent shell while preserving strict visual and database isolation:
+PROJECT ECHO is built as **one Single-Page Application (SPA)** with a persistent **Global Application Shell** (Global Header, Collapsible Desktop/Tablet Sidebar, Breadcrumb Bar, Main Content Area, Shared Notification Center, Auth-Aware Profile Menu, and Footer) that mounts once and never reloads on route switches while preserving strict visual and database isolation across all five divisions:
 
 - **Frontend Stack:** HTML5, CSS3 (Modular + Semantic Custom Properties), Vanilla JavaScript (Native ES Modules) — **zero build step, zero paid libraries, zero npm lock-in**.
 - **Hosting:** **GitHub Pages** (static hosting deployed via `.github/workflows/static.yml` on `main`, RM0).
