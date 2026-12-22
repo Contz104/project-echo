@@ -26,25 +26,22 @@
 
 ## Current Development Status
 
-- **Completed:** `PHASE 01 — PROJECT FOUNDATION`
-  - Modular repository-ready SPA architecture (zero build step, GitHub Pages compatible)
-  - Hash-based SPA router with route lifecycle cleanup (`js/core/router.js`)
-  - Responsive global design system + 6 distinct visual theme foundations (`css/themes/`)
-  - Isolated 6-project Firebase configuration slots, registry, Zero-Waste base service, and data models
-  - Deny-by-default Firestore Security Rules baseline templates (`firestore-rules/`)
-  - Mandatory beginner-friendly 20-step Bahasa Melayu Firebase Setup Guide (`docs/FIREBASE_SETUP_GUIDE.md`)
-- **In Progress:** `PHASE 02 — MAIN DASHBOARD`
-  - Sophisticated dark & muted gold Main Dashboard (`#0B0B0B` / `#C9A227` / `#9B1C31`)
-  - Five individually styled division preview cards navigating to polished themed placeholder routes
-  - Responsive global header with interactive Demo Notification Panel and Demo User Profile menu (`CONTZ104`)
-  - Project configuration System Overview, Development Activity examples, Quick Navigation shortcuts & Documentation Hub (`#/docs`)
-- **Next Up:** `PHASE 03 — AUTHENTICATION & IDENTITY` (Option A: Pure-Firebase Federated Lazy Auth — awaiting developer approval)
+- **Completed:** `PHASE 01 — PROJECT FOUNDATION` & `PHASE 02 — MAIN DASHBOARD`
+  - Modular SPA architecture, Hash Router, 6 independent themes, dark obsidian & gold Main Dashboard, 5 distinctive division cards, Demo Notification Panel & Documentation Hub (`#/docs`).
+- **In Progress:** `PHASE 03 — AUTHENTICATION & IDENTITY` *(Code & Firestore Rules implemented; pending manual `identity.rules` publish & live Firebase Auth verification)*
+  - Modular Auth, Identity, Session Observer & Route Guard services (`js/services/`)
+  - Login (`#/login`), Registration (`#/register`), Forgot Password (`#/forgot-password`) & Protected User Profile (`#/profile`)
+  - Atomic username reservation (`usernames/{username}`) + strict `firestore-rules/identity.rules`
+  - Option A (Pure-Firebase Federated Lazy Auth) selected for cross-project RM0 identity
+- **Next Up:** `PHASE 04 — GLOBAL NAVIGATION & USER PROFILE` (awaiting Phase 03 live verification & developer approval)
 
 ---
 
 ## Documentation
 
 - **[Project Architecture](./docs/PROJECT_ARCHITECTURE.md)** — Modular SPA design, documented folder structure, error handling & GitHub Pages deployment.
+- **[Phase 03 Authentication & Identity Spec](./docs/PHASE_03_AUTHENTICATION.md)** — Modular auth services, route guards, manual rules publish guide (BM) & testing checklist.
+- **[Central Identity System Architecture](./docs/IDENTITY_SYSTEM.md)** — `users/{uid}` schema, atomic username uniqueness & Option A cross-project RM0 strategy.
 - **[Phase 02 Main Dashboard Spec](./docs/PHASE_02_DASHBOARD.md)** — Main dashboard structure, components, demo controls & responsive behavior.
 - **[20-Phase Development Roadmap](./docs/DEVELOPMENT_ROADMAP.md)** — Complete roadmap with objectives, deliverables, dependencies & completion criteria.
 - **[Panduan Persediaan Firebase (Bahasa Melayu Malaysia)](./docs/FIREBASE_SETUP_GUIDE.md)** — Complete 20-step beginner guide & checklists for setting up all 6 Spark Plan Firebase projects.

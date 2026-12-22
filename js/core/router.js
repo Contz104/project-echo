@@ -16,11 +16,12 @@ import { applyTheme } from './theme-manager.js';
 import { setState } from './store.js';
 
 export class HashRouter {
-  constructor({ outlet, routes = [], notFoundRoute = null, onRouteChange = null }) {
+  constructor({ outlet, routes = [], notFoundRoute = null, onRouteChange = null, beforeNavigate = null }) {
     this.outlet = outlet;
     this.routes = routes;
     this.notFoundRoute = notFoundRoute;
     this.onRouteChange = onRouteChange;
+    this.beforeNavigate = beforeNavigate;
     this.currentCleanup = null;
     this.handleHashChange = this.handleHashChange.bind(this);
   }
@@ -40,8 +41,10 @@ export class HashRouter {
   }
 
   navigate(path) {
-    const normalized = this.normalizePath(path);
-    const targetHash = `#${normalized}`;
+    const raw = String(path || '/').replace(/^#/, '');
+    const [pathPart, queryPart] = raw.split('?');
+    const normalized = this.normalizePath(pathPart);
+    const targetHash = queryPart ? `#${normalized}?${queryPart}` : `#${normalized}`;
     if (window.location.hash === targetHash) {
       this.handleHashChange();
       return;
@@ -116,6 +119,14 @@ export class HashRouter {
 
     const { route, params } = this.matchRoute(path);
     if (!route) return;
+
+    if (typeof this.beforeNavigate === 'function') {
+      const guardDecision = await this.beforeNavigate({ path, route, params, query, router: this });
+      if (guardDecision && guardDecision.redirect) {
+        this.navigate(guardDecision.redirect);
+        return;
+      }
+    }
 
     const activeTheme = applyTheme(route.theme || 'echo-core');
     document.title = route.title ? `${route.title} — PROJECT ECHO` : 'PROJECT ECHO';

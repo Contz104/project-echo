@@ -26,9 +26,10 @@ Runtime safety guards in `js/firebase/firebase-registry.js` and `js/firebase/ser
 ## 2. Planned Collection Blueprints
 
 ### Project 00 — ECHO IDENTITY (Central Account Service)
-- **`users`**: Canonical user identity profile (`uid`, `username`, `displayName`, `email`, `avatarRef`, `accountStatus`, `createdAt`).
-- **`user_preferences`**: Theme defaults, notification opt-ins, display preferences.
-- **`notifications`**: Global Notification Centre records (`type`, `title`, `description`, `targetRoute`, `read`, `createdAt`).
+- **`users`**: Canonical user identity profile (`uid`, `username`, `displayName`, `email`, `avatarURL`, `accountStatus`, `createdAt`, `updatedAt`, `lastLoginAt`, `preferences`).
+- **`usernames`**: Atomic lowercase username reservation index (`uid`, `username`, `createdAt`) enforcing server-side username uniqueness without allowing public listing of `users`.
+- **`user_preferences`**: Extended user display/theme preferences (Phase 04).
+- **`notifications`**: Global Notification Centre records (`type`, `title`, `description`, `targetRoute`, `read`, `createdAt`) (Phase 04).
 
 ### Project 01 — ANIMUS (Organization Management)
 - **`groups`**: Organization records (`name`, `description`, `iconRef`, `ownerId`, `settings`, `memberCount`, `createdAt`).

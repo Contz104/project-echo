@@ -1,9 +1,121 @@
 rules_version = '2';
 
-// PROJECT ECHO — ECHO IDENTITY (Central Account Service)
-// Phase 01 Baseline: Deny-by-default until Phase 03 (Authentication & Identity) rules are activated.
+// =============================================================================
+// PROJECT ECHO — ECHO IDENTITY (project-echo-identity)
+// Phase 03 Firestore Security Rules (MANUAL DEPLOYMENT REQUIRED)
+//
+// IMPORTANT: Review and paste into Firebase Console -> project-echo-identity ->
+// Firestore Database -> Rules -> Publish ONLY when ready to test live Auth.
+//
+// Security Guarantees:
+// 1. Unauthenticated users cannot read or write any user profiles.
+// 2. Users can only read/create/update their OWN users/{uid} document.
+// 3. Privileged fields (uid, username, email, accountStatus, createdAt, role, isAdmin)
+//    cannot be forged or modified by client code.
+// 4. usernames/{username} enforces atomic, immutable server-side username uniqueness.
+// =============================================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUsername(name) {
+      return name is string
+        && name.matches('^[a-z0-9_.-]{3,24}$')
+        && !name.matches('^\\..*')
+        && !name.matches('.*\\.$')
+        && !name.matches('.*\\.\\..*');
+    }
+
+    function isValidDisplayName(name) {
+      return name is string && name.size() >= 2 && name.size() <= 50;
+    }
+
+    function isValidAvatarUrl(url) {
+      return url is string
+        && url.size() <= 300
+        && (url == '' || url.matches('^https://.*'));
+    }
+
+    function hasNoPrivilegeFields(data) {
+      return !('role' in data)
+        && !('roles' in data)
+        && !('isAdmin' in data)
+        && !('admin' in data)
+        && !('permissions' in data);
+    }
+
+    // -------------------------------------------------------------------------
+    // Central User Identity Profiles: users/{userId}
+    // -------------------------------------------------------------------------
+    match /users/{userId} {
+      // Only authenticated owner can read their private profile record; no bulk listing.
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      // Owner can create their initial profile once during registration.
+      allow create: if isOwner(userId)
+        && hasNoPrivilegeFields(request.resource.data)
+        && request.resource.data.keys().hasAll([
+          'uid', 'username', 'displayName', 'email', 'avatarURL',
+          'accountStatus', 'createdAt', 'updatedAt', 'lastLoginAt', 'preferences'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.accountStatus == 'active'
+        && isValidUsername(request.resource.data.username)
+        && isValidDisplayName(request.resource.data.displayName)
+        && isValidAvatarUrl(request.resource.data.avatarURL)
+        && request.resource.data.preferences is map;
+
+      // Owner can update ONLY permitted profile fields (never uid, username, email, accountStatus, createdAt, or roles).
+      allow update: if isOwner(userId)
+        && hasNoPrivilegeFields(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'avatarURL', 'preferences', 'updatedAt', 'lastLoginAt'
+        ])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.accountStatus == resource.data.accountStatus
+        && request.resource.data.createdAt == resource.data.createdAt
+        && isValidDisplayName(request.resource.data.displayName)
+        && isValidAvatarUrl(request.resource.data.avatarURL)
+        && request.resource.data.preferences is map;
+
+      // Account deletion is blocked on client to preserve audit/restriction integrity.
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Atomic Username Reservation Index: usernames/{username}
+    // -------------------------------------------------------------------------
+    match /usernames/{username} {
+      // Signed-in users may check a single username document during registration transaction.
+      allow get: if isSignedIn();
+      allow list: if false;
+
+      // Immutable reservation tied strictly to the registering user's verified UID.
+      allow create: if isSignedIn()
+        && isValidUsername(username)
+        && !exists(/databases/$(database)/documents/usernames/$(username))
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.username == username;
+
+      allow update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Default Deny Everything Else (notifications/preferences hardened in Phase 04)
+    // -------------------------------------------------------------------------
     match /{document=**} {
       allow read, write: if false;
     }

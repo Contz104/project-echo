@@ -8,9 +8,9 @@ export const PLATFORM_INFO = Object.freeze({
   tagline: 'Every Memory Leaves an Echo.',
   developer: 'CONTZ104',
   studio: 'Starless Studio',
-  phase: 'PHASE 02 — MAIN DASHBOARD',
-  phaseNumber: '02',
-  version: '0.2.0-dashboard',
+  phase: 'PHASE 03 — AUTHENTICATION & IDENTITY',
+  phaseNumber: '03',
+  version: '0.3.0-auth',
   budgetPolicy: 'RM0 (100% Free — GitHub Pages + Firebase Spark Plan)',
   storagePolicy: 'Firebase Storage Strictly Disabled'
 });

@@ -178,6 +178,16 @@ export const PROJECT_DOCS_LIST = Object.freeze([
     desc: 'All 20 development phases with objectives, deliverables, dependencies & completion criteria.'
   },
   {
+    title: 'Phase 03 Authentication & Identity',
+    file: 'docs/PHASE_03_AUTHENTICATION.md',
+    desc: 'Modular auth services, login/register/profile flows, route guards & manual rules guide.'
+  },
+  {
+    title: 'Central Identity System',
+    file: 'docs/IDENTITY_SYSTEM.md',
+    desc: 'users/{uid} schema, atomic username uniqueness & Option A cross-project RM0 strategy.'
+  },
+  {
     title: 'Phase 02 Main Dashboard Spec',
     file: 'docs/PHASE_02_DASHBOARD.md',
     desc: 'Dashboard layout, demo state controls, division preview cards & responsive behavior.'

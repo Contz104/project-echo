@@ -35,9 +35,12 @@ Because PROJECT ECHO runs in the user's browser (HTML/CSS/JS), any user can open
 
 ## 4. Firestore Security Rules Lifecycle
 
-- **Phase 01 Baseline (Active Now):** All 6 independent projects run **Production Mode deny-by-default** (`allow read, write: if false;`), stored in `firestore-rules/*.rules`.
+- **Phase 01 Baseline (5 Division Projects):** All 5 division projects remain in **Production Mode deny-by-default** (`allow read, write: if false;`) until Phases 06–17.
+- **Phase 03 Identity Rules (`firestore-rules/identity.rules` — Ready for Manual Publish):**
+  - Enforces strict document ownership (`request.auth.uid == userId`) on `users/{userId}` with `allow list: if false;` (prevents scraping user emails).
+  - Enforces immutable identity fields (`uid`, `username`, `email`, `accountStatus`, `createdAt`) and blocks privilege injection (`role`, `isAdmin`, `permissions`) via `hasNoPrivilegeFields()` and `affectedKeys().hasOnly(...)`.
+  - Enforces atomic, immutable username uniqueness via `usernames/{username}` (`!exists(...)` + `allow update, delete: if false;`).
 - **No Test Mode Ever:** Never publish `allow read, write: if true;` in any project.
-- **Least Privilege Expansion:** In Phases 03–17, rules are opened collection-by-collection only for implemented features, with explicit schema & field-type validation (`is string`, size limits, allowed enum values).
 
 ---
 

@@ -73,7 +73,10 @@ await test('Phase 02 documentation and roadmap updates exist', () => {
 
   const roadmap = fs.readFileSync(path.join(ROOT, 'docs/DEVELOPMENT_ROADMAP.md'), 'utf8');
   assert.ok(roadmap.includes('PHASE 01: PROJECT FOUNDATION *(COMPLETED)*'));
-  assert.ok(roadmap.includes('PHASE 02: MAIN DASHBOARD *(IN PROGRESS)*'));
+  assert.ok(
+    roadmap.includes('PHASE 02: MAIN DASHBOARD *(IN PROGRESS)*')
+      || roadmap.includes('PHASE 02: MAIN DASHBOARD *(COMPLETED)*')
+  );
 });
 
 console.log(`\nALL ${passed} PHASE 02 VERIFICATION SUITES PASSED.`);

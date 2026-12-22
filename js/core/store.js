@@ -1,5 +1,5 @@
 /**
- * PROJECT ECHO — Lightweight Reactive Store
+ * PROJECT ECHO — Lightweight Reactive Store (Phase 03 Auth-Aware)
  * Zero external dependencies. Holds non-sensitive client UI state only.
  * Never used as a security boundary; authorization is always enforced by Firestore Rules.
  */
@@ -10,8 +10,12 @@ const initialState = {
   activeTheme: 'echo-core',
   auth: {
     initialized: false,
+    firebaseConfigured: false,
     authenticated: false,
-    user: null
+    mode: 'demo', // 'authenticated' | 'guest' | 'demo'
+    firebaseUser: null, // Minimal safe snapshot { uid, email, emailVerified, displayName }
+    profile: null, // Central users/{uid} record
+    error: null
   },
   firebaseStatus: {}
 };

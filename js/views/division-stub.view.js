@@ -7,6 +7,7 @@
  */
 
 import { DIVISIONS, getDivisionById } from '../core/divisions.js';
+import { getState } from '../core/store.js';
 import { DIVISION_CARD_PROFILES, DIVISION_ICONS } from '../data/dashboard-demo.data.js';
 import { escapeHtml } from '../core/ui-feedback.js';
 
@@ -20,9 +21,28 @@ export function renderDivisionStub(outlet, divisionId) {
   const profile = DIVISION_CARD_PROFILES[division.id];
   const iconSvg = DIVISION_ICONS[division.id] || '';
   const otherDivisions = DIVISIONS.filter((d) => d.id !== division.id);
+  const auth = getState().auth;
+  const redirectParam = encodeURIComponent(division.route);
 
   outlet.innerHTML = `
     <div class="echo-container">
+      <div class="protected-notice-bar" role="status">
+        ${
+          auth?.authenticated
+            ? `<div>
+                 <strong>Authenticated Identity Active</strong> &mdash;
+                 Signed in as <span class="mono">${escapeHtml(auth.profile?.displayName || auth.firebaseUser?.email || 'Verified User')}</span>.
+                 Division features unlock in ${escapeHtml(division.targetPhases)}.
+               </div>
+               <a class="btn btn-secondary" href="#/profile">View Identity Profile</a>`
+            : `<div>
+                 <strong>Protected Division Route (Demo Theme Preview)</strong> &mdash;
+                 Sign in will be required for live ${escapeHtml(division.name)} operations in ${escapeHtml(division.targetPhases)}.
+               </div>
+               <a class="btn btn-primary" href="#/login?redirect=${redirectParam}">Sign In</a>`
+        }
+      </div>
+
       <section class="page-hero">
         <div class="division-hero-row">
           <span class="division-hero-icon">${iconSvg}</span>

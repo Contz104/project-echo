@@ -8,6 +8,7 @@ import { BaseFirebaseService } from './base.service.js';
 
 export const IDENTITY_COLLECTIONS = Object.freeze([
   'users',
+  'usernames',
   'user_preferences',
   'notifications'
 ]);

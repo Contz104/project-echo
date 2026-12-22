@@ -716,4 +716,18 @@ Tandakan `[x]` selepas anda menyiapkan setiap projek secara manual di Firebase C
 
 ---
 
-*Disediakan khas untuk pembelajaran CONTZ104 (Starless Studio) — PROJECT ECHO Fasa 01.*
+*Disediakan khas untuk pembelajaran CONTZ104 (Starless Studio) — PROJECT ECHO Fasa 01–03.*
+
+---
+
+## Tambahan Fasa 03: Cara Menerbitkan `identity.rules` Secara Manual (Sebelum Ujian Auth Sebenar)
+
+Selepas Fasa 03 dibina, fail `firestore-rules/identity.rules` telah dinaik taraf daripada kunci penuh kepada peraturan keselamatan pengguna (`users/{userId}` dan `usernames/{username}`).
+
+Untuk membenarkan pendaftaran dan profil pengguna berfungsi pada projek **`Project Echo Identity`** (`project-echo-identity`):
+
+1. Buka `https://console.firebase.google.com` dan pilih **`Project Echo Identity`**.
+2. Klik **Build -> Firestore Database -> tab Rules**.
+3. Salin keseluruhan isi fail tempatan `firestore-rules/identity.rules` dan tampalkan ke dalam editor Firebase Console.
+4. Klik **Publish** dan pastikan mesej hijau *"Rules published"* muncul.
+5. Jangan ubah rules bagi 5 projek divisyen lain buat masa ini — ia kekal berkunci selamat sehingga fasa masing-masing.
