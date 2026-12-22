@@ -445,71 +445,151 @@ Mengajar anda cara menyemak bacaan rasmi dan tepat (*measured usage*) daripada p
 
 ---
 
-## Langkah 14: Memahami Reads, Writes dan Deletes
+## Langkah 14: Memahami Reads (Bacaan Firestore)
 
 ### Apa langkah ini buat
-Membantu anda memahami bagaimana setiap tindakan pengguna di laman web dikira sebagai kuota Firestore, supaya anda faham mengapa PROJECT ECHO menggunakan seni bina **Zero-Waste**.
+Menjelaskan bagaimana setiap bacaan dokumen di Cloud Firestore dikira terhadap had percuma harian **50,000 Reads / hari** per projek.
 
 ### Menu / butang untuk diklik
-- Rujuk graf di **Build -> Firestore Database -> Usage** sambil membandingkan konsep di bawah.
+- Buka **Build -> Firestore Database -> tab Usage** dan lihat graf **Reads**.
 
 ### Maklumat yang diperlukan
-- Memahami 3 jenis operasi utama Firestore:
-  1. **Read (Bacaan):** Setiap **1 dokumen** yang dikembalikan oleh satu query = **1 Read**. *(Nota penting: Jika query mengembalikan 0 dokumen, Firestore tetap mengenakan 1 Read minimum).*
-  2. **Write (Penulisan):** Mencipta dokumen baharu (`addDoc`/`setDoc`) atau mengemas kini dokumen (`updateDoc`) = **1 Write** per dokumen.
-  3. **Delete (Pemadaman):** Memadam 1 dokumen (`deleteDoc`) = **1 Delete** per dokumen.
+- Setiap **1 dokumen** yang dipulangkan oleh query (`getDoc`, `getDocs`, atau `onSnapshot`) dikira sebagai **1 Read**.
+- **Nota penting:** Jika satu query tidak memulangkan sebarang dokumen (`0` keputusan), Firestore tetap mengenakan **1 Read minimum**.
 
 ### Contoh Pengiraan Praktikal
-- **Cara Membazir (DILARANG):** Memuatkan 500 mesej sembang sekaligus setiap kali pengguna membuka kumpulan = **500 Reads** sekali buka! Jika 100 pengguna buka, terus habis **50,000 Reads** (100% kuota harian!).
-- **Cara Zero-Waste PROJECT ECHO:** Muatkan hanya **20 mesej terkini** dengan `limit(20)` + simpan sementara dalam `ZeroWasteCache` di pelayar = hanya **20 Reads**!
+- **Membazir (DILARANG):** Memuatkan 500 mesej sembang sekaligus = **500 Reads** setiap kali pengguna buka chat!
+- **Zero-Waste PROJECT ECHO:** Gunakan `limit(20)` + `ZeroWasteCache` di pelayar = hanya **20 Reads** pertama kali, dan **0 Reads** bila bertukar tab semula dalam tempoh cache!
 
 ### Kesilapan lazim
-- Membiarkan `onSnapshot` (pendengar masa nyata) berjalan di latar belakang walaupun pengguna sudah bertukar halaman. Router PROJECT ECHO sudah dilengkapi fungsi `cleanup/unmount` untuk mematikan pendengar secara automatik.
-- Menulis `updateDoc` pada setiap huruf yang ditaip pengguna (*auto-save* melampau). Sentiasa guna butang **Save** yang jelas atau teknik *debounce*.
+- Membiarkan pendengar masa nyata (`onSnapshot`) terus aktif selepas pengguna keluar dari halaman. Router PROJECT ECHO mematikan pendengar melalui fungsi `cleanup/unmount`.
 
 ### Cara sahkan berjaya
-- Anda boleh menerangkan mengapa PROJECT ECHO mengehadkan query kepada 20–50 dokumen dan menggunakan cache di pelayar.
+- Anda boleh melihat graf **Reads** pada tab Usage dan memahami kepentingan `limit()` serta caching.
 
-> `[SCREENSHOT PLACEHOLDER — LANGKAH 14: Carta perbandingan kos operasi Read vs Write vs Delete pada papan pemuka Firestore Usage]`
+> `[SCREENSHOT PLACEHOLDER — LANGKAH 14: Graf Firestore Reads harian pada tab Build -> Firestore Database -> Usage]`
 
 ---
 
-## Langkah 15: Memahami Data Transfer Out (Network Egress)
+## Langkah 15: Memahami Writes (Penulisan Firestore)
 
 ### Apa langkah ini buat
-**Data Transfer Out** (juga dipanggil **Network Egress**) ialah jumlah saiz data (dalam KB/MB/GiB) yang dihantar keluar dari pelayan Firestore ke pelayar pengguna anda.
+Menjelaskan bagaimana penciptaan dan pengemas kinian dokumen dikira terhadap had percuma harian **20,000 Writes / hari** per projek.
+
+### Menu / butang untuk diklik
+- Buka **Build -> Firestore Database -> tab Usage** dan lihat graf **Writes**.
+
+### Maklumat yang diperlukan
+- Setiap `addDoc`, `setDoc`, atau `updateDoc` ke atas **1 dokumen** dikira sebagai **1 Write**.
+- Menggunakan `writeBatch` dengan 3 dokumen memastikan semuanya berjaya atau gagal serentak (*atomic*), tetapi masih dikira **3 Writes**.
+
+### Contoh
+- Menghantar 1 mesej sembang = **1 Write**.
+- Mengklik butang **Save Profile** selepas menyemak memang ada perubahan data = **1 Write** (berbanding *auto-save* setiap huruf yang boleh membazir berpuluh-puluh writes!).
+
+### Kesilapan lazim
+- Melakukan *auto-save* pada setiap `input` event atau membenarkan pengguna menekan butang **Submit** berkali-kali secara pantas (*double submit*).
+
+### Cara sahkan berjaya
+- Semua borang dalam PROJECT ECHO menggunakan butang **Save/Submit** yang jelas dan hanya menulis apabila data benar-benar berubah.
+
+> `[SCREENSHOT PLACEHOLDER — LANGKAH 15: Graf Firestore Writes harian pada tab Build -> Firestore Database -> Usage]`
+
+---
+
+## Langkah 16: Memahami Deletes (Pemadaman Firestore)
+
+### Apa langkah ini buat
+Menjelaskan bagaimana pemadaman dokumen dikira terhadap had percuma harian **20,000 Deletes / hari** per projek dan cara mencegah pemadaman tidak sengaja.
+
+### Menu / butang untuk diklik
+- Buka **Build -> Firestore Database -> tab Usage** dan lihat graf **Deletes**.
+
+### Maklumat yang diperlukan
+- Setiap panggilan `deleteDoc` pada **1 dokumen** dikira sebagai **1 Delete**.
+
+### Contoh
+- Memadam 1 rekod kumpulan yang tidak lagi digunakan selepas pengguna mengesahkan melalui tetingkap dialog `confirmAction()` = **1 Delete**.
+- Bagi rekod audit/laporan lama, menukar medan `status: 'archived'` sering lebih selamat daripada memadam ratusan dokumen secara berulang.
+
+### Kesilapan lazim
+- Menjalankan skrip pembersihan (*cleanup loop*) secara automatik setiap kali pengguna log masuk, atau memadam dokumen tanpa dialog pengesahan.
+
+### Cara sahkan berjaya
+- Anda dapat memantau graf **Deletes** dan memastikan setiap tindakan memadam memerlukan pengesahan eksplisit pengguna.
+
+> `[SCREENSHOT PLACEHOLDER — LANGKAH 16: Graf Firestore Deletes harian pada tab Build -> Firestore Database -> Usage]`
+
+---
+
+## Langkah 17: Memahami Storage (Storan Firestore vs Firebase Storage)
+
+### Apa langkah ini buat
+Membezakan antara **Storan Dokumen Cloud Firestore (1 GiB percuma per projek)** dengan **Firebase Storage (fail media/gambar)** — yang **DIHARAMKAN** dalam PROJECT ECHO.
+
+### Menu / butang untuk diklik
+- Untuk menyemak saiz storan dokumen Firestore: **Project settings (⚙) -> Usage and billing -> Cloud Firestore -> Stored data**.
+- Di menu sisi kiri **Build -> Storage**: **JANGAN** klik *Get started*!
+
+### Maklumat yang diperlukan
+- **Cloud Firestore Storage (1 GiB/projek):** Menyimpan teks JSON, ID, peranan, mesej dan metadata sahaja.
+- **Firebase Storage:** **TIDAK DIGUNAKAN** dalam PROJECT ECHO (polisi Zero-Waste RM0).
+- **Alternatif Percuma PROJECT ECHO:**
+  1. Ikon, logo SVG (`assets/svg/echo-emblem.svg`) dan aset statik disimpan di repositori GitHub (disajikan percuma oleh GitHub Pages).
+  2. Rujukan gambar menggunakan URL `https://` yang ringkas, **BUKAN** menyimpan fail gambar atau Base64 di dalam dokumen Firestore.
+
+### Contoh
+- Dokumen profil menyimpan `avatarRef: "https://..."` (~80 bait), bukannya gambar Base64 bersaiz 500 KB. Guard `base.service.js` menyekat dokumen melebihi **16 KB**.
+
+### Kesilapan lazim
+- Mengaktifkan Firebase Storage secara tidak sengaja atau memasukkan gambar Base64 terus ke dalam Firestore sehingga cepat menghabiskan 1 GiB storan dan 10 GiB egress.
+
+### Cara sahkan berjaya
+- Menu **Build -> Storage** kekal belum diaktifkan dan `js/firebase/firebase-registry.js` tidak pernah mengimport `firebase-storage.js`.
+
+> `[SCREENSHOT PLACEHOLDER — LANGKAH 17: Bahagian Usage and billing memaparkan saiz Stored Data Cloud Firestore (had 1 GiB) sementara Firebase Storage kekal tidak aktif]`
+
+---
+
+## Langkah 18: Memahami Data Transfer Out (Network Egress)
+
+### Apa langkah ini buat
+**Data Transfer Out** (juga dipanggil **Network Egress**) ialah jumlah saiz data (KB/MB/GiB) yang dihantar keluar dari pelayan Firestore ke pelayar pengguna anda.
 
 ### Menu / butang untuk diklik
 1. Buka **Project settings (⚙) -> Usage and billing**.
 2. Lihat bahagian **Cloud Firestore -> Network egress** (had percuma: **10 GiB sebulan** per projek).
 
 ### Maklumat yang diperlukan
-- Kesedaran tentang saiz dokumen JSON yang dihantar oleh Firestore.
+- Saiz setiap dokumen JSON yang dibaca pengguna. Lebih kecil dokumen dan lebih pendek senarai halaman (*pagination*), lebih sedikit egress digunakan.
 
 ### Contoh
 - 1 mesej teks sembang (~0.5 KB) sangat ringan — 10 GiB boleh menampung jutaan mesej teks.
-- **BAHAYA:** Jika anda menyimpan 1 gambar berformat Base64 bersaiz 500 KB di dalam dokumen Firestore, hanya 20,000 bacaan gambar itu sudah menghabiskan kesemua **10 GiB** kuota bulanan! Itulah sebabnya `base.service.js` PROJECT ECHO menyekat saiz dokumen melebihi **16 KB**.
+- Memuatkan sejarah sembang secara berperingkat (20 mesej terkini dahulu) mengelakkan pembaziran muat turun ribuan mesej lama.
 
 ### Kesilapan lazim
-- Menyimpan gambar pengguna sebagai rentetan Base64 (`data:image/png;base64,...`) terus di dalam dokumen Firestore.
-- Memuat turun semula koleksi besar setiap kali pengguna menukar tab.
+- Memuatkan keseluruhan sejarah sembang atau koleksi besar setiap kali pengguna membuka halaman.
+- Menyimpan data besar/Base64 di dalam Firestore.
 
 ### Cara sahkan berjaya
-- Anda sentiasa menyimpan gambar statik di folder `assets/` GitHub atau menggunakan URL imej luaran yang dioptimumkan, bukan di dalam dokumen Firestore.
+- Anda tahu cara menyemak graf **Network egress** bulanan di **Usage and billing** dan memastikan semua aset imej datang dari GitHub Pages/URL luaran, bukan Firestore.
 
-> `[SCREENSHOT PLACEHOLDER — LANGKAH 15: Bahagian Usage and billing memaparkan metrik Cloud Firestore Network Egress (had 10 GiB/bulan)]`
+> `[SCREENSHOT PLACEHOLDER — LANGKAH 18: Bahagian Usage and billing memaparkan metrik Cloud Firestore Network Egress (had 10 GiB/bulan)]`
 
 ---
 
-## Langkah 16: Memahami Had Pelan Percuma Firebase (Spark Plan)
+## Langkah 19: Memahami Had Pelan Percuma Firebase (Spark Plan) & Melindungi Konfigurasi
 
 ### Apa langkah ini buat
-Memberi gambaran jujur dan realistik tentang apa yang **PERCUMA** dan apa yang **TIDAK TERSEDIA** pada Pelan Spark (RM0) bagi setiap satu daripada 6 projek anda.
+Memberi gambaran jujur tentang had **Pelan Spark (RM0)** serta cara betul melindungi projek Firebase anda (termasuk perbezaan antara `firebaseConfig` dan kunci rahsia *Service Account*).
 
 ### Menu / butang untuk diklik
-- Anda boleh menyemak jadual rasmi terkini di `https://firebase.google.com/pricing` di bawah lajur **Spark Plan (No-cost)**.
+- Semak jadual harga rasmi terkini di `https://firebase.google.com/pricing` di bawah lajur **Spark Plan (No-cost)**.
+- Semak domain dibenarkan di **Build -> Authentication -> Settings -> Authorized domains**.
 
 ### Maklumat yang diperlukan (Ringkasan Had Semasa Per Projek)
+> **Nota Perubahan Masa:** Antara muka Firebase Console dan angka kuota pelan percuma Google/Firebase **boleh berubah dari semasa ke semasa**. Sentiasa sahkan angka terkini di `https://firebase.google.com/pricing` sebelum melancarkan projek berskala besar.
+
 | Sumber | Had Percuma Pelan Spark (Setiap Projek) |
 |---|---|
 | Storan Cloud Firestore | **1 GiB** jumlah keseluruhan |
@@ -518,57 +598,28 @@ Memberi gambaran jujur dan realistik tentang apa yang **PERCUMA** dan apa yang *
 | Pemadaman (Deletes) Firestore | **20,000 / hari** |
 | Data Transfer Out (Egress) | **10 GiB / bulan** |
 | Firebase Auth (Email/Password) | Sehingga **50,000 MAU** (pengguna aktif bulanan) |
-| E-mel Reset Kata Laluan | **150 e-mel / hari** |
-| E-mel Pengesahan Akaun | **1,000 e-mel / hari** |
-| Cloud Functions & Phone SMS Auth | **TIDAK TERSEDIA** pada Spark (perlukan Blaze) |
+| E-mel Reset / Pengesahan Akaun | **150 reset/hari** · **1,000 pengesahan/hari** |
+| Cloud Functions & Phone SMS Auth | **TIDAK TERSEDIA** pada Spark (perlukan Blaze — **JANGAN GUNA**) |
 
-### Contoh
-- Oleh sebab PROJECT ECHO mempunyai **6 projek Firebase berasingan**, setiap divisyen mempunyai kuota 50,000 reads/hari sendiri! Jika divisyen EAGLE VISION sibuk, kuota divisyen ANIMUS tetap tidak terjejas.
+### Contoh Keselamatan Konfigurasi
+- **Firebase Web Config (`apiKey`, `projectId`, `appId`):** Memang direka untuk pelayar awam — ia BUKAN kata laluan rahsia. Pertahanan sebenar ialah **Firestore Security Rules** + **Authorized Domains** (`localhost` dan `contz104.github.io`).
+- **Private Service Account Key (`*firebase-adminsdk*.json`):** Kunci rahsia penuh yang **HARAM** dimasukkan ke GitHub atau kod frontend (disekat dalam `.gitignore`).
 
 ### Kesilapan lazim
-- Menyangka had percuma "tidak akan pernah habis". **Hakikatnya:** Had percuma boleh habis jika trafik terlalu tinggi atau wujud pepijat gelung tak terhingga (*infinite loop*). Apabila had harian habis di Pelan Spark, operasi akan **berhenti sementara** sehingga hari berikutnya — dan anda **tidak akan dicaj walau 1 sen**.
+- Menyangka had percuma "tidak mungkin habis" — hakikatnya trafik tinggi atau pepijat gelung boleh menghabiskannya (Spark akan berhenti sementara tanpa caj wang).
+- Mengabaikan Firestore Security Rules kerana menyangka menyembunyikan `apiKey` sudah memadai.
 
 ### Cara sahkan berjaya
-- Anda memahami bahawa had Spark bersifat *hard cap* (berhenti sementara tanpa caj), dan mengetahui kepentingan memantau penggunaan secara berkala.
+- Kesemua 6 projek kekal di **Spark Plan**, `Authorized domains` hanya membenarkan domain rasmi anda, dan `.gitignore` aktif melindungi fail rahsia.
 
-> `[SCREENSHOT PLACEHOLDER — LANGKAH 16: Halaman rasmi firebase.google.com/pricing menonjolkan lajur Spark Plan (No-cost)]`
+> `[SCREENSHOT PLACEHOLDER — LANGKAH 19: Halaman firebase.google.com/pricing (lajur Spark Plan) dan Authentication -> Settings -> Authorized domains]`
 
 ---
 
-## Langkah 17: Melindungi Konfigurasi Firebase & Keselamatan
+## Langkah 20: Menyelesaikan Ralat Lazim Firebase (Troubleshooting)
 
 ### Apa langkah ini buat
-Meluruskan salah faham paling besar di kalangan pelajar tentang keselamatan `apiKey` Firebase, dan menunjukkan cara sebenar melindungi projek anda.
-
-### Menu / butang untuk diklik
-1. **Lapisan Pertahanan #1 (WAJIB):** Tulis dan terbitkan **Firestore Security Rules** yang ketat (`Build -> Firestore Database -> Rules`).
-2. **Lapisan Pertahanan #2 (Authorized Domains):** Pergi ke **Build -> Authentication -> Settings -> Authorized domains** dan hanya benarkan domain rasmi anda (`localhost` dan `contz104.github.io`).
-3. **Lapisan Pertahanan #3 (API Key HTTP Referrer Restriction — Pilihan Tambahan):** Di Google Cloud Console (`APIs & Services -> Credentials`), anda boleh mengehadkan *Browser API Key* kepada domain `https://contz104.github.io/*` dan `http://localhost:*`.
-
-### Maklumat yang diperlukan
-- Fahami perbezaan antara **Firebase Web Config** vs **Private Service Account Key**:
-  - **Firebase Web Config (`apiKey`, `projectId`, `appId`):** Memang direka untuk berada pada kod frontend pelayar. Ia **bukan kata laluan rahsia** — ia hanyalah "alamat" projek anda. Keselamatan sebenar datang daripada **Firestore Security Rules**!
-  - **Service Account Private Key (`*firebase-adminsdk*.json`):** Ini ialah **KUNCI RAHSIA UTAMA**. **JANGAN SESEKALI** muat naik fail ini ke GitHub atau letakkannya dalam kod frontend! Fail `.gitignore` PROJECT ECHO sudah menyekatnya secara automatik.
-
-### Contoh
-- Selamat untuk laman statik GitHub Pages: `js/firebase/configs/*.config.js` + Firestore Security Rules ketat.
-- **DILARANG KERAS:** Memuat naik `serviceAccountKey.json` atau fail `.env` rahsia ke repositori awam GitHub.
-
-### Kesilapan lazim
-- Menyangka menyembunyikan `apiKey` sudah cukup untuk melindungi data tanpa menulis Firestore Security Rules.
-- Memuat naik fail JSON kunci admin ke GitHub awam (penggodam boleh mengimbas GitHub dalam beberapa saat!).
-
-### Cara sahkan berjaya
-- Fail `.gitignore` aktif menyekat `*serviceAccount*.json` dan `.env`, Authorized Domains dikawal, dan Firestore Rules anda menggunakan polisi ketat (bukan Test Mode).
-
-> `[SCREENSHOT PLACEHOLDER — LANGKAH 17: Halaman Authentication -> Settings -> Authorized domains menunjukkan hanya localhost dan domain GitHub Pages anda]`
-
----
-
-## Langkah 18: Menyelesaikan Ralat Lazim (Troubleshooting)
-
-### Apa langkah ini buat
-Membantu anda mengenal pasti punca dan membaiki ralat Firebase yang paling kerap berlaku semasa pembangunan.
+Membantu anda mengenal pasti punca dan membaiki ralat Firebase yang paling kerap berlaku semasa pembangunan dan pengujian.
 
 ### Menu / butang untuk diklik
 - Buka **Browser DevTools** (`F12` pada Windows -> tab **Console** dan tab **Network**) untuk membaca mesej ralat sebenar.
@@ -595,7 +646,7 @@ Membantu anda mengenal pasti punca dan membaiki ralat Firebase yang paling kerap
 ### Cara sahkan berjaya
 - Selepas pembaikan dibuat, muat semula halaman (`Ctrl + Shift + R`) dan pastikan tiada lagi ralat merah muncul di Console DevTools.
 
-> `[SCREENSHOT PLACEHOLDER — LANGKAH 18: Paparan Chrome DevTools (F12) tab Console bebas daripada ralat merah Firebase]`
+> `[SCREENSHOT PLACEHOLDER — LANGKAH 20: Paparan Chrome DevTools (F12) tab Console bebas daripada ralat merah Firebase]`
 
 ---
 

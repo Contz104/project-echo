@@ -10,8 +10,22 @@ import { mountFooter } from './components/footer.js';
 import { renderFoundationHome } from './views/foundation-home.view.js';
 import { renderDivisionStub } from './views/division-stub.view.js';
 import { renderNotFound } from './views/not-found.view.js';
+import { showToast } from './core/ui-feedback.js';
+
+function attachGlobalErrorHandlers() {
+  window.addEventListener('error', (event) => {
+    console.error('[PROJECT ECHO] Uncaught runtime error:', event.error || event.message);
+    showToast('An unexpected runtime error occurred. Check DevTools Console for details.');
+  });
+
+  window.addEventListener('unhandledrejection', (event) => {
+    console.error('[PROJECT ECHO] Unhandled promise rejection:', event.reason);
+    showToast('An asynchronous operation failed cleanly. Please retry.');
+  });
+}
 
 function bootstrapEchoApp() {
+  attachGlobalErrorHandlers();
   const headerEl = document.getElementById('app-header');
   const mainEl = document.getElementById('app-main');
   const footerEl = document.getElementById('app-footer');
