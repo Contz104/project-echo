@@ -26,19 +26,20 @@
 
 ## Current Development Status
 
-- **Completed / Built:** `STAGE 01` (Phases 01–04) · `PHASE 05` (ANIMUS Interface) · `PHASE 06` (Organization CRUD)
-- **In Progress (Code & Rules Implemented — Pending Manual `animus.rules` Publish & Live Test):** `PHASE 07 — ANIMUS MEMBERS & INVITATION SYSTEM`
-  - Member Directory (`organizations/{orgId}/members/{uid}`) with search, role filtering, sorting, Member Detail Panel, RBAC role updates & safe removal (`OWNER` protected)
-  - Full Invitation Workflow (`organizations/{orgId}/invitations/{id}` + `user_invitations` inbox): Invite Member Modal (searches public-safe `animus_profiles`, 0 private emails), Accept, Reject, Cancel & Expiration guards
-  - Live pending invitation sync into Global Notification Center (`notification-service.js`, zero polling)
-  - Hardened `firestore-rules/animus.rules` enforcing server-side RBAC, owner protection & invitation state transitions
-- **Next Up:** `PHASE 08 — GROUP CHAT & DATABASE INTEGRATION` (awaiting Phase 07 verification & developer approval)
+- **Completed / Built:** `STAGE 01` (Phases 01–04) · `STAGE 02 — ANIMUS` (`PHASE 05` Interface · `PHASE 06` Organization CRUD · `PHASE 07` Members & Invitations)
+- **In Progress (Code & Rules Implemented — Pending Manual `animus.rules` Publish & Live Chat Test):** `PHASE 08 — ANIMUS GROUP CHAT & DATABASE INTEGRATION`
+  - Private member-only real-time Group Chat (`organizations/{orgId}/messages/{msgId}`, bounded `limit(25)` single active listener + automatic route/logout cleanup)
+  - Cursor-based **Load Older Messages** history pagination, chronological grouping & duplicate prevention
+  - Sender-only Edit, Soft Delete (`"This message was deleted."`) for sender/Owner/Admin/Moderator, Enter/Shift+Enter composer, Chat Info panel & Conversation Switcher (`#/animus/chat`)
+  - Throttled `lastReadAt` unread indicators + in-app Global Notification sync (zero fan-out writes) & hardened `firestore-rules/animus.rules`
+- **Next Up:** `STAGE 03 — PHASE 09: BROTHERHOOD INTERFACE` (awaiting Phase 08 verification & developer approval)
 
 ---
 
 ## Documentation
 
 - **[Project Architecture](./docs/PROJECT_ARCHITECTURE.md)** — Modular SPA design, documented folder structure, error handling & GitHub Pages deployment.
+- **[Phase 08 ANIMUS Group Chat Spec](./docs/PHASE_08_ANIMUS_GROUP_CHAT.md)** — Message schema, bounded real-time listener, cursor pagination, moderation rules & manual `animus.rules` guide (BM).
 - **[Phase 07 ANIMUS Members & Invitations Spec](./docs/PHASE_07_MEMBERS_INVITATIONS.md)** — Member/invitation schemas, RBAC matrix, cross-project directory design & manual `animus.rules` guide (BM).
 - **[Phase 06 ANIMUS Organization Management Spec](./docs/PHASE_06_ORGANIZATION_MANAGEMENT.md)** — `organizations/{id}` schema, Option A auth bridge, CRUD, discovery queries & manual `animus.rules` guide (BM).
 - **[Phase 05 ANIMUS Interface Spec](./docs/PHASE_05_ANIMUS_INTERFACE.md)** — Futuristic ANIMUS layout, modular components, routes & Phase 06–08 integration points.

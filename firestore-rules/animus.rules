@@ -2,7 +2,7 @@ rules_version = '2';
 
 // =============================================================================
 // PROJECT ECHO — DIVISION 01: ANIMUS (project-echo-animus)
-// Phase 07 Firestore Security Rules — Organizations, Members, Roles & Invitations
+// Phase 08 Firestore Security Rules — Organizations, Members, Roles, Invitations & Group Chat
 //
 // IMPORTANT: Review and manually publish in Firebase Console ->
 // Project Echo Animus -> Build -> Firestore Database -> Rules -> Publish.
@@ -175,20 +175,33 @@ service cloud.firestore {
             )
           );
 
-        // Role Update: NEVER self-edit, NEVER edit OWNER, NEVER assign OWNER.
+        // Role Update OR Own lastReadAt Read-State Tracking:
+        // Role changes: NEVER self-edit, NEVER edit OWNER, NEVER assign OWNER.
+        // lastReadAt: member may update ONLY lastReadAt on their own member document.
         allow update: if isSignedIn()
-          && request.auth.uid != memberUid
-          && resource.data.role != 'OWNER'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'updatedAt'])
-          && request.resource.data.uid == resource.data.uid
-          && request.resource.data.username == resource.data.username
-          && request.resource.data.joinedAt == resource.data.joinedAt
           && (
-            (isOrgOwnerById(organizationId) && request.resource.data.role in ['ADMIN', 'MODERATOR', 'MEMBER'])
+            (
+              request.auth.uid == memberUid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastReadAt'])
+              && request.resource.data.role == resource.data.role
+              && request.resource.data.uid == resource.data.uid
+            )
             ||
-            (isOrgMember(organizationId) && actorMemberRole(organizationId) == 'ADMIN'
-              && resource.data.role in ['MODERATOR', 'MEMBER']
-              && request.resource.data.role in ['MODERATOR', 'MEMBER'])
+            (
+              request.auth.uid != memberUid
+              && resource.data.role != 'OWNER'
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role', 'updatedAt'])
+              && request.resource.data.uid == resource.data.uid
+              && request.resource.data.username == resource.data.username
+              && request.resource.data.joinedAt == resource.data.joinedAt
+              && (
+                (isOrgOwnerById(organizationId) && request.resource.data.role in ['ADMIN', 'MODERATOR', 'MEMBER'])
+                ||
+                (isOrgMember(organizationId) && actorMemberRole(organizationId) == 'ADMIN'
+                  && resource.data.role in ['MODERATOR', 'MEMBER']
+                  && request.resource.data.role in ['MODERATOR', 'MEMBER'])
+              )
+            )
           );
 
         // Removal: OWNER can NEVER be removed; voluntary leave allowed for non-OWNER; RBAC hierarchy enforced.
@@ -234,6 +247,69 @@ service cloud.firestore {
               && request.resource.data.status == 'CANCELLED')
           );
 
+        allow delete: if false;
+      }
+
+      // -----------------------------------------------------------------------
+      // Private Organization Group Chat: organizations/{organizationId}/messages/{messageId}
+      // -----------------------------------------------------------------------
+      match /messages/{messageId} {
+        function isActiveChatParticipant() {
+          return isOrgOwnerById(organizationId) || isOrgMember(organizationId);
+        }
+
+        // Strictly active organization members & owner only (non-members & removed members denied).
+        allow get, list: if isActiveChatParticipant();
+
+        // Active member sends message with verified senderUid and bounded text length.
+        allow create: if isActiveChatParticipant()
+          && request.resource.data.keys().hasOnly([
+            'messageId', 'senderUid', 'senderUsername', 'senderDisplayName',
+            'senderAvatarURL', 'content', 'createdAt', 'updatedAt', 'edited', 'deleted'
+          ])
+          && request.resource.data.messageId == messageId
+          && request.resource.data.senderUid == request.auth.uid
+          && request.resource.data.senderUsername is string
+          && request.resource.data.senderUsername.size() >= 1 && request.resource.data.senderUsername.size() <= 24
+          && request.resource.data.senderDisplayName is string
+          && request.resource.data.senderDisplayName.size() >= 1 && request.resource.data.senderDisplayName.size() <= 50
+          && isValidLogoUrl(request.resource.data.senderAvatarURL)
+          && request.resource.data.content is string
+          && request.resource.data.content.size() >= 1 && request.resource.data.content.size() <= 1000
+          && request.resource.data.edited == false
+          && request.resource.data.deleted == false;
+
+        // Update: either original sender editing content OR sender/OWNER/ADMIN/MODERATOR soft-deleting.
+        allow update: if isActiveChatParticipant()
+          && resource.data.deleted == false
+          && request.resource.data.messageId == resource.data.messageId
+          && request.resource.data.senderUid == resource.data.senderUid
+          && request.resource.data.senderUsername == resource.data.senderUsername
+          && request.resource.data.createdAt == resource.data.createdAt
+          && (
+            (
+              resource.data.senderUid == request.auth.uid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['content', 'edited', 'updatedAt'])
+              && request.resource.data.content is string
+              && request.resource.data.content.size() >= 1 && request.resource.data.content.size() <= 1000
+              && request.resource.data.edited == true
+              && request.resource.data.deleted == false
+            )
+            ||
+            (
+              (
+                resource.data.senderUid == request.auth.uid
+                || isOrgOwnerOrAdmin(organizationId)
+                || isOrgModerator(organizationId)
+              )
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['content', 'deleted', 'deletedByRole', 'updatedAt'])
+              && request.resource.data.content == ''
+              && request.resource.data.deleted == true
+              && request.resource.data.deletedByRole in ['SENDER', 'OWNER', 'ADMIN', 'MODERATOR']
+            )
+          );
+
+        // Soft-delete policy: physical hard deletes are disallowed to preserve moderation integrity.
         allow delete: if false;
       }
     }

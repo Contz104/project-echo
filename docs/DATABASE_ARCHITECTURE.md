@@ -37,8 +37,8 @@ Runtime safety guards in `js/firebase/firebase-registry.js` and `js/firebase/ser
 - **`organizations/{organizationId}/invitations/{invitationId}`** *(Active in Phase 07)*: Invitation log with strict status machine (`PENDING | ACCEPTED | REJECTED | CANCELLED | EXPIRED`) and `expiresAt`.
 - **`animus_profiles/{uid}`** *(Active in Phase 07)*: Public-safe ANIMUS user search directory (`uid`, `username`, `displayName`, `avatarURL` — zero private emails).
 - **`user_memberships/{uid}/orgs/{organizationId}` & `user_invitations/{uid}/items/{invitationId}`** *(Active in Phase 07)*: Paginated user-scoped lookup indexes requiring zero manual composite indexes.
-- **`group_messages`** *(Phase 08)*: Private member-only group chat (`groupId`, `senderId`, `senderName`, `text`, `replyToId`, `createdAt`, `moderated`).
-- **`group_activity`** *(Phase 08)*: Lightweight audit feed of membership & settings updates.
+- **`organizations/{organizationId}/messages/{messageId}`** *(Active in Phase 08)*: Private member-only real-time group chat (`messageId`, `senderUid`, `senderUsername`, `senderDisplayName`, `senderAvatarURL`, `content`, `createdAt`, `updatedAt`, `edited`, `deleted`, optional `deletedByRole`). Member `lastReadAt` marker stored on `organizations/{organizationId}/members/{uid}`.
+- **`group_activity`** *(Future Enhancement)*: Lightweight audit feed of membership & settings updates.
 
 ### Project 02 — THE BROTHERHOOD (Team Management)
 - **`teams`**: Teams belonging to an ANIMUS organization via `organizationId` (`organizationId`, `name`, `description`, `iconRef`, `capacity`, `createdBy`, `createdAt`). No hardcoded limit on teams per organization.

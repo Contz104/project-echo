@@ -15,6 +15,7 @@ import { validateEmail, validatePassword, validateRegistrationInput } from '../m
 import { identityProfileService } from './identity-service.js';
 import { divisionAuthBridge } from './division-auth-bridge.js';
 import { notificationService } from './notification-service.js';
+import { chatService } from './chat-service.js';
 
 const FRIENDLY_AUTH_ERRORS = Object.freeze({
   'auth/email-already-in-use': 'An account with this email address already exists. Try signing in instead.',
@@ -176,6 +177,7 @@ export async function loginAccount({ email, password, rememberSession = true }) 
  * Signs out the active Firebase user and clears cached identity profile data.
  */
 export async function logoutAccount() {
+  chatService.detachActiveListener();
   identityProfileService.clearCachedProfiles();
   notificationService.clearLiveNotifications();
   await divisionAuthBridge.signOutDivision('animus');

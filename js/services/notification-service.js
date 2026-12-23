@@ -86,15 +86,20 @@ const INITIAL_SAMPLE_NOTIFICATIONS = Object.freeze([
 ]);
 
 let items = INITIAL_SAMPLE_NOTIFICATIONS.map((item) => ({ ...item }));
-let liveItems = [];
+let liveInviteItems = [];
+let liveChatItems = [];
 const listeners = new Set();
+
+function allLiveItems() {
+  return [...liveInviteItems, ...liveChatItems];
+}
 
 function emit() {
   const snapshot = getNotifications();
   const unreadCount = getUnreadCount();
   for (const listener of listeners) {
     try {
-      listener({ items: snapshot, unreadCount, isSampleMode: liveItems.length === 0 });
+      listener({ items: snapshot, unreadCount, isSampleMode: allLiveItems().length === 0 });
     } catch (err) {
       console.error('[NotificationService] Listener error:', err);
     }
@@ -102,17 +107,17 @@ function emit() {
 }
 
 export function getNotifications(sourceFilter = 'all') {
-  const merged = [...liveItems, ...items].map((item) => ({ ...item }));
+  const merged = [...allLiveItems(), ...items].map((item) => ({ ...item }));
   if (!sourceFilter || sourceFilter === 'all') return merged;
   return merged.filter((item) => item.source === sourceFilter);
 }
 
 export function getUnreadCount() {
-  return [...liveItems, ...items].filter((item) => !item.read).length;
+  return [...allLiveItems(), ...items].filter((item) => !item.read).length;
 }
 
 export function markAsRead(id) {
-  const target = liveItems.find((item) => item.id === id) || items.find((item) => item.id === id);
+  const target = allLiveItems().find((item) => item.id === id) || items.find((item) => item.id === id);
   if (!target || target.read) return false;
   target.read = true;
   emit();
@@ -120,7 +125,7 @@ export function markAsRead(id) {
 }
 
 export function toggleRead(id) {
-  const target = liveItems.find((item) => item.id === id) || items.find((item) => item.id === id);
+  const target = allLiveItems().find((item) => item.id === id) || items.find((item) => item.id === id);
   if (!target) return null;
   target.read = !target.read;
   emit();
@@ -129,7 +134,7 @@ export function toggleRead(id) {
 
 export function markAllAsRead() {
   let changed = false;
-  [...liveItems, ...items].forEach((item) => {
+  [...allLiveItems(), ...items].forEach((item) => {
     if (!item.read) {
       item.read = true;
       changed = true;
@@ -144,7 +149,7 @@ export function markAllAsRead() {
  * cleanly separated from sample notifications (isSample: false, zero background polling).
  */
 export function syncLiveAnimusInvitations(pendingInvitations = []) {
-  liveItems = (pendingInvitations || []).map((inv) => ({
+  liveInviteItems = (pendingInvitations || []).map((inv) => ({
     id: `live-animus-inv-${inv.invitationId}`,
     source: 'animus',
     sourceLabel: 'ANIMUS · Live Invite',
@@ -159,9 +164,34 @@ export function syncLiveAnimusInvitations(pendingInvitations = []) {
   emit();
 }
 
+/**
+ * In-app unread chat notification helper (zero Firestore fan-out writes).
+ */
+export function syncLiveAnimusChatUnread({ organizationId, organizationName, unreadCount = 0 } = {}) {
+  if (!organizationId) return;
+  const id = `live-animus-chat-${organizationId}`;
+  liveChatItems = liveChatItems.filter((item) => item.id !== id);
+  if (unreadCount > 0) {
+    liveChatItems.unshift({
+      id,
+      source: 'animus',
+      sourceLabel: 'ANIMUS · Group Chat',
+      type: 'group_chat',
+      title: `${unreadCount} unread message${unreadCount === 1 ? '' : 's'} in ${organizationName || 'Organization'}`,
+      description: 'Open the organization chat channel to view recent messages and mark as read.',
+      timestampLabel: 'Live · In-App Chat',
+      read: false,
+      route: `/animus/org/${encodeURIComponent(organizationId)}/chat`,
+      isSample: false
+    });
+  }
+  emit();
+}
+
 export function clearLiveNotifications() {
-  if (liveItems.length === 0) return;
-  liveItems = [];
+  if (liveInviteItems.length === 0 && liveChatItems.length === 0) return;
+  liveInviteItems = [];
+  liveChatItems = [];
   emit();
 }
 
@@ -190,6 +220,7 @@ export const notificationService = Object.freeze({
   clearAllNotifications,
   restoreSampleNotifications,
   syncLiveAnimusInvitations,
+  syncLiveAnimusChatUnread,
   clearLiveNotifications,
   subscribe: subscribeNotifications
 });

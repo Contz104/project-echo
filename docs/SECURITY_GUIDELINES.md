@@ -49,6 +49,11 @@ Because PROJECT ECHO runs in the user's browser (HTML/CSS/JS), any user can open
   - Enforces server-side RBAC hierarchy (`OWNER > ADMIN > MODERATOR > MEMBER`): blocks self-role edits, blocks promoting anyone to `OWNER`, blocks removing `OWNER`, and restricts invitation creation/cancellation to `OWNER`/`ADMIN`.
   - Prevents inviting existing members (`!exists(memberPath(...))`), enforces `PENDING -> ACCEPTED | REJECTED | CANCELLED` state transitions with server-side `request.time < expiresAt`, and blocks invitation deletion to preserve audit history.
   - Enforces zero private emails inside `animus_profiles/{uid}` (`!('email' in request.resource.data)`).
+- **Phase 08 ANIMUS Private Group Chat Rules (`firestore-rules/animus.rules` — Ready for Manual Publish):**
+  - Restricts `organizations/{orgId}/messages/{msgId}` read & create strictly to active organization members / owner (`isActiveChatParticipant()`); non-members and removed members are immediately denied on the server.
+  - Enforces verified `senderUid == request.auth.uid`, immutable sender metadata, bounded text length (`1..1000` chars), and XSS-safe plain-text rendering (`escapeHtml`).
+  - Restricts message content editing strictly to the original sender (`resource.data.senderUid == request.auth.uid`), permits soft deletion (`content: ''`, `deleted: true`) for sender or `OWNER`/`ADMIN`/`MODERATOR`, and blocks physical hard deletes (`allow delete: if false;`).
+  - Allows members to update ONLY `lastReadAt` on their own `members/{uid}` document while keeping `role` strictly immutable to self-edits.
 - **No Test Mode Ever:** Never publish `allow read, write: if true;` in any project.
 
 ---

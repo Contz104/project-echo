@@ -1,9 +1,9 @@
 # PROJECT ECHO — 20-Phase Development Roadmap
 
 **Developer:** CONTZ104 | **Studio:** Starless Studio  
-**Current Active Phase:** **STAGE 02 — PHASE 07: GROUP MEMBERS & INVITATION SYSTEM (Code & Rules Implemented — Pending Manual `animus.rules` Publish & Live Multi-Account Verification)**  
-**Completed / Built Phases:** **STAGE 01 (Phases 01–04)** · **PHASE 05 (ANIMUS Interface)** · **PHASE 06 (Organization CRUD)**  
-**Phases 08–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
+**Current Active Phase:** **STAGE 02 COMPLETE — PHASE 08: GROUP CHAT & DATABASE INTEGRATION (Code & Rules Implemented — Pending Manual `animus.rules` Publish & Live Chat Verification)**  
+**Completed / Built Phases:** **STAGE 01 (Phases 01–04)** · **STAGE 02 — ANIMUS (Phases 05–08)**  
+**Phases 09–20 Status:** `PENDING` (awaiting explicit phase-by-phase developer approval)
 
 ---
 
@@ -49,13 +49,13 @@
 - **Dependencies:** Phase 05 approved.
 - **Completion Criteria:** Authorized owners/admins create, update, search, and safely delete organizations with Firestore Rules verified.
 
-### PHASE 07: GROUP MEMBERS & INVITATION SYSTEM *(IN PROGRESS — CODE & RULES IMPLEMENTED; PENDING MANUAL `animus.rules` PUBLISH & LIVE TEST)*
+### PHASE 07: GROUP MEMBERS & INVITATION SYSTEM *(COMPLETED — `animus.rules` PUBLISHED BY DEVELOPER)*
 - **Objective:** Implement organization membership directory, invite codes, and RBAC roles.
 - **Main Deliverables:** Member directory & profiles, invitation code generation, accept/reject invitations, remove members, RBAC enforcement (`Owner`, `Administrator`, `Moderator`, `Member`), member activity log.
 - **Dependencies:** Phase 06 approved.
 - **Completion Criteria:** Role-based access control enforced in both UI and `animus.rules`; non-owners cannot escalate privileges.
 
-### PHASE 08: GROUP CHAT & DATABASE INTEGRATION *(PENDING)*
+### PHASE 08: GROUP CHAT & DATABASE INTEGRATION *(IN PROGRESS — CODE & RULES IMPLEMENTED; PENDING MANUAL `animus.rules` PUBLISH & LIVE CHAT TEST)*
 - **Objective:** Deliver secure, Zero-Waste real-time member-only group chat.
 - **Main Deliverables:** Paginated real-time group chat (`limit(25)` + "Load Older"), sender info, timestamps, replies, practical read status, chat moderation, strict listener cleanup on route exit, chat security tests.
 - **Dependencies:** Phase 07 approved.

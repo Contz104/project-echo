@@ -30,6 +30,8 @@ import { renderOrganizationDetailsView } from './modules/animus/organization-det
 import { renderEditOrganizationView } from './modules/animus/organization-edit.js';
 import { renderInvitationsInboxView } from './modules/animus/invitations-inbox.js';
 import { renderAnimusMembersHubView } from './modules/animus/member-directory-hub.js';
+import { renderAnimusChatHubView } from './modules/animus/chat-hub.js';
+import { renderOrganizationChatView } from './modules/animus/organization-chat.js';
 import {
   renderAnimusOrganizationsView,
   renderAnimusDiscoverView,
@@ -226,6 +228,22 @@ function bootstrapEchoApp() {
       access: 'division-protected',
       divisionId: 'animus',
       render: (outlet, ctx) => renderOrganizationDetailsView(outlet, ctx)
+    },
+    {
+      path: '/animus/chat',
+      title: 'Group Chat — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet, ctx) => renderAnimusChatHubView(outlet, ctx)
+    },
+    {
+      path: '/animus/org/:organizationId/chat',
+      title: 'Organization Group Chat — ANIMUS',
+      theme: 'animus',
+      access: 'division-protected',
+      divisionId: 'animus',
+      render: (outlet, ctx) => renderOrganizationChatView(outlet, ctx)
     },
     {
       path: '/animus/org/:organizationId/edit',

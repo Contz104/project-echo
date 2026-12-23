@@ -25,6 +25,7 @@ const STATIC_ROUTE_LABELS = Object.freeze({
 
 const ANIMUS_SUB_LABELS = Object.freeze({
   '/animus/organizations': 'My Organizations',
+  '/animus/chat': 'Group Chat',
   '/animus/discover': 'Discover Organizations',
   '/animus/invitations': 'Invitations',
   '/animus/activity': 'Organization Activity',
@@ -55,11 +56,16 @@ export function buildBreadcrumbTrail(path = '/') {
 
   if (normalized.startsWith('/animus/org/')) {
     const isEdit = normalized.endsWith('/edit');
+    const isChat = normalized.endsWith('/chat');
     return [
       rootCrumb,
       { label: 'ANIMUS', route: '/animus', current: false },
       { label: 'My Organizations', route: '/animus/organizations', current: false },
-      { label: isEdit ? 'Edit Organization' : 'Organization Details', route: normalized, current: true }
+      {
+        label: isEdit ? 'Edit Organization' : isChat ? 'Group Chat' : 'Organization Details',
+        route: normalized,
+        current: true
+      }
     ];
   }
 

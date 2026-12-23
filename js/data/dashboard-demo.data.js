@@ -178,6 +178,11 @@ export const PROJECT_DOCS_LIST = Object.freeze([
     desc: 'All 20 development phases with objectives, deliverables, dependencies & completion criteria.'
   },
   {
+    title: 'Phase 08 ANIMUS Group Chat',
+    file: 'docs/PHASE_08_ANIMUS_GROUP_CHAT.md',
+    desc: 'Bounded real-time group chat, cursor pagination, soft delete moderation & animus.rules.'
+  },
+  {
     title: 'Phase 07 Members & Invitations',
     file: 'docs/PHASE_07_MEMBERS_INVITATIONS.md',
     desc: 'Member directory, RBAC hierarchy, invitation workflow & hardened animus.rules.'

@@ -16,9 +16,10 @@ export const ANIMUS_NAV_SECTIONS = Object.freeze([
   {
     title: 'Organization',
     items: [
-      { route: '/animus/organizations', label: 'My Organizations', icon: 'org', badge: '0' },
-      { route: '/animus/discover', label: 'Discover Organizations', icon: 'discover', badge: 'Preview' },
-      { route: '/animus/invitations', label: 'Invitations', icon: 'invite', badge: 'Phase 07' }
+      { route: '/animus/organizations', label: 'My Organizations', icon: 'org', badge: '' },
+      { route: '/animus/chat', label: 'Group Chat', icon: 'chat', badge: 'Live' },
+      { route: '/animus/discover', label: 'Discover Organizations', icon: 'discover', badge: '' },
+      { route: '/animus/invitations', label: 'Invitations', icon: 'invite', badge: '' }
     ]
   },
   {

@@ -152,11 +152,12 @@ export function renderOrganizationDetailsView(outlet, { params, query, router } 
         </div>
         <p class="hero-lead">${escapeHtml(org.description)}</p>
         <div class="btn-group">
+          <a class="btn btn-primary" href="#/animus/org/${encodeURIComponent(org.organizationId)}/chat">Open Group Chat &rarr;</a>
           <a class="btn btn-secondary" href="#/animus/organizations">&larr; My Organizations</a>
           <a class="btn btn-secondary" href="#/animus/discover">Discover Directory</a>
           ${
             isOwner
-              ? `<a class="btn btn-primary" href="#/animus/org/${encodeURIComponent(org.organizationId)}/edit">Edit Organization</a>`
+              ? `<a class="btn btn-secondary" href="#/animus/org/${encodeURIComponent(org.organizationId)}/edit">Edit Organization</a>`
               : ''
           }
         </div>
